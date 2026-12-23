@@ -1,4 +1,5 @@
 node_modules/
 shots/
 .playwright-cli/
-.vercel/
+.vercel
+CONCEPTS.md
