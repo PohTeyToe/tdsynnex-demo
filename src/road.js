@@ -122,7 +122,7 @@ export function drawRoad(svg, s, wide) {
     g += `<text class="day" x="${p[0]}" y="${p[1] + 5}">${mo === month || (wide && (i - before) * cell < 36) ? '' : `<tspan class="mo">${mo}</tspan> `}${d}</text>`;
     month = mo; before = i;
   }
-  g += `<g id="door" class="door" role="slider" tabindex="0" aria-label="Days from invoice to delivery" aria-valuemin="0" aria-valuemax="${Math.max(REACH, s.trip)}" aria-valuenow="${s.trip}" aria-valuetext="${s.trip} days, lands ${show(add(s.invoice, s.trip))}">${shop(P, c, D)}`;
+  g += `<g id="door" class="door" role="slider" tabindex="0" aria-label="Days from invoice to delivery" aria-valuemin="0" aria-valuemax="${Math.max(REACH, s.trip)}" aria-valuenow="${s.trip}" aria-valuetext="${s.trip} ${s.trip === 1 ? 'day' : 'days'}, lands ${show(add(s.invoice, s.trip))}">${shop(P, c, D)}`;
   const grip = wide ? P(D + 0.58 * c.size, -2.35, 1.3) : P(D + 1.0 * c.size, -1.45, 1.42);
   g += `<g class="grip" transform="translate(${grip[0]} ${grip[1]})"><rect x="${wide ? -52 : -43}" y="-16" width="${wide ? 104 : 86}" height="32" rx="16"/><path d="${wide ? 'M-32-6l-7 6 7 6M32-6l7 6-7 6' : 'M-31-3l6-6 6 6M-31 3l6 6 6-6'}"/><text x="${wide ? 0 : 11}" y="6">Drag</text></g></g>`;
   g += truck(P, c, Math.min(now, D) + (wide ? 0.45 : 0.3) * c.size);

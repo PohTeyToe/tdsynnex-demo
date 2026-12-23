@@ -68,7 +68,7 @@ Needs the Claude Code CLI signed in. Finished runs are skipped, so delete a `run
 
 ## What is real on the page
 
-- **Real.** The recorded answers, both quoted rules, the "acceptance in full" and "signed by both parties" sentences ([terms of sale](https://www.tdsynnex.com/ca/en/terms-and-conditions.html), [claim guide](https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/)), the two codes ([request template](https://www.tdsynnex.com/na/ca/td-synnex-customer-care/wp-content/uploads/sites/146/2025/07/Customer-Batch-Request-Create-Template.xlsx)), the [Mississauga warehouse address](https://www.tdsynnex.com/na/ca/sales-warehouses/), and all date arithmetic.
+- **Real.** The recorded answers, both quoted rules, the "acceptance in full" and "signed by both parties" sentences ([terms of sale](https://www.tdsynnex.com/ca/en/terms-and-conditions.html), [claim guide](https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/#el-2f0962ba)), the two claim codes behind the plain-words slip ([request template](https://www.tdsynnex.com/na/ca/td-synnex-customer-care/wp-content/uploads/sites/146/2025/07/Customer-Batch-Request-Create-Template.xlsx)), the [Mississauga warehouse address](https://www.tdsynnex.com/na/ca/sales-warehouses/), and all date arithmetic.
 - **Made up.** Customers, orders, prices and trip lengths.
 - **Assumed.** The sample invoice is dated the day the box ships. TD SYNNEX's [FY2025 10-K](https://www.sec.gov/Archives/edgar/data/1177394/000162828026003598/snx-20251130.htm) says "We generally invoice a customer upon shipment, or in accordance with specific contractual provisions."
 
