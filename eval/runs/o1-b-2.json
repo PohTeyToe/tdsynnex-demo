@@ -1,0 +1,10 @@
+{
+ "email": "o1",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.1,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-17\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-3\",\"quote\":\"Email: cshelpca@tdsynnex.com\"}],\"reply\":\"Yes, you can report it. The last day is January 17, 2027 (a Sunday), but please report it today in writing to cshelpca@tdsynnex.com. Include the product condition, tracking number, contact name, phone number and packaging address (must match the delivery address). Was the delivery receipt marked \\\"short\\\"? Please tell us. Signing without noting it indicates no discrepancies, which may affect your claim.\",\"dates\":{\"invoice_date\":\"2027-01-12\",\"delivery_date\":\"2027-01-13\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true},{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false}]}"
+}

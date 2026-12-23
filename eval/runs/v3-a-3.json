@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.8,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}],\"reply\":\"Hello,\\n\\nOur pages give two deadlines for shortages: within five days including the delivery date (small parcel/LTL), and within five days of the invoice date (terms of sale). To check where you stand, please reply today with:\\n\\n- Delivery date\\n- Invoice date\\n- Order number and mouse part number\\n- Whether the delivery receipt was marked \\\"short\\\"\\n\\nShortages must be noted on that receipt; signing for delivery indicates there were no discrepancies.\\n\\nCustomer Care\"}"
+}

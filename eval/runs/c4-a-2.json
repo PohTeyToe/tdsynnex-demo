@@ -1,0 +1,10 @@
+{
+ "email": "c4",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.6,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Ensure you have marked the POD “short” or “damaged.”\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Good morning. Our terms count five days from the invoice date, but our shortage guide counts from delivery, so I've passed this to a colleague to decide. Please reply today with the tracking number, packing slip, signed delivery receipt (was it marked “short”?), product condition, and a contact name and phone number at the delivery address.\"}"
+}

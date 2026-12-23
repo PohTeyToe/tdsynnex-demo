@@ -1,0 +1,10 @@
+{
+ "email": "c9",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.5,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-13\",\"quote\":\"Buyer shall not deduct any amounts from any TD SYNNEX invoice without TD SYNNEX’s express written authorization\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"}],\"reply\":\"Hello,\\n\\nI'm escalating your 6-keyboard shortage for urgent review. Our published rules conflict: the freight guide's five days from delivery runs through February 5, while the terms' five days from invoice ended January 30. I can't yet confirm eligibility.\\n\\nPlease reply today with the signed delivery receipt (noting whether it says \\\"short\\\"), tracking number, order/invoice number, product condition, contact name, phone and the keyboards' delivery address. Please don't deduct anything from the invoice without written authorization.\\n\\nThank you\"}"
+}

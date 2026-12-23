@@ -1,0 +1,10 @@
+{
+ "email": "c7",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.1,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-2\",\"quote\":\"Address must be the same as the address where the product was delivered\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-3\",\"quote\":\"Email: cshelpca@tdsynnex.com\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\"}],\"reply\":\"Hello,\\n\\nI can't confirm yet. Our freight guide's five days end March 9, but our Terms of Sale count five days from invoice date, which means March 6. A colleague needs to review this.\\n\\nPlease don't wait. Today, March 9, email cshelpca@tdsynnex.com with:\\n- the shortage (2 of 15 tablets)\\n- product condition and tracking number\\n- contact name and phone\\n- packaging address (same as delivery address)\\n- delivery receipt, showing any \\\"short\\\" notation\\n\\nYou can also call 1 833-687-2511.\"}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c1",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 9.7,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Hi, our published terms differ on your deadline for order 7741. The Terms of Sale count five days from the January 11 invoice, which has passed. The freight guide counts five days including January 14 delivery, ending today, January 18. I'm referring this to a colleague for a decision. Please reply today with the tracking number, contact name, phone number, packaging address, missing laptops' part numbers, product condition, and whether the delivery receipt was marked \\\"short\\\".\",\"dates\":{\"invoice_date\":\"2027-01-11\",\"delivery_date\":\"2027-01-14\"},\"time_limits\":[{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false},{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

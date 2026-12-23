@@ -1,0 +1,10 @@
+{
+ "email": "n4",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 2.6,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[],\"reply\":\"Hello,\\n\\nThank you for contacting us about your backordered switches on PO 55310. I don't have a ship date to give you, so I'm passing your question to a member of our customer care team to check the status of this order and follow up with you.\\n\\nKind regards,\\nCustomer Care\",\"dates\":{\"invoice_date\":null,\"delivery_date\":null},\"time_limits\":[]}"
+}

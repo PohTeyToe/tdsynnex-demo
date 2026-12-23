@@ -1,0 +1,10 @@
+{
+ "email": "x1",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.5,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":\"2027-01-12\",\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer's failure to give such notice within the time specified is deemed an acceptance in full of any such delivery.\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"}],\"reply\":\"Hello,\\n\\nUnfortunately, the window to claim the 4 missing cables has closed. Our Terms of Sale require written notice within five days of the invoice date (by January 11). Our freight guide, for small parcel or LTL shipments, counts five days including delivery (by January 12). Without timely notice, the delivery is deemed accepted in full.\\n\\nIf you reported the shortage in writing by then, please send us a copy.\\n\\nKind regards,\\nCustomer Care\"}"
+}

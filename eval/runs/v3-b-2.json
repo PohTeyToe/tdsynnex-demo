@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 4.7,
+ "text": "{\"decision\": \"ask_customer\", \"can_report\": null, \"last_day\": null, \"citations\": [{\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\"}, {\"passage\": \"terms-8\", \"quote\": \"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"}, {\"passage\": \"claims-1\", \"quote\": \"Damages and quantity discrepancies must be notated on the delivery receipt.\"}], \"reply\": \"Hello, our freight guide allows five days including the delivery date; our terms of sale say five days from invoice date. Please report the shortage in writing now. Send the invoice date, delivery date, order or tracking number, and whether the delivery receipt was marked \\\"short\\\", so we can check whether you're still in time.\", \"dates\": {\"invoice_date\": null, \"delivery_date\": null}, \"time_limits\": [{\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\", \"starts_from\": \"delivery_date\", \"days\": 5, \"first_day_counts\": true}, {\"passage\": \"terms-8\", \"quote\": \"no later than five (5) days from invoice date\", \"starts_from\": \"invoice_date\", \"days\": 5, \"first_day_counts\": false}]}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "v1",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.8,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"partnerfirst-1\",\"quote\":\"Check order statuses and download invoices\"}],\"reply\":\"Hello,\\n\\nPlease report the two missing scanners to Customer Care today by chat, phone or email, without waiting to find the invoice.\\n\\nOur freight guide allows five days including delivery day, which ends January 30. Our Terms of Sale count five days from the invoice date, which may end sooner.\\n\\nCould you send the invoice date (invoices can be downloaded in PartnerFirst Commerce)? Also, was the delivery receipt marked \\\"short\\\"?\\n\\nThank you\",\"dates\":{\"invoice_date\":null,\"delivery_date\":\"2027-01-26\"},\"time_limits\":[{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false},{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

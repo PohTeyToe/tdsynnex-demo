@@ -1,0 +1,10 @@
+{
+ "email": "o4",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.2,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-27\",\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"}],\"reply\":\"Yes, you can report it now. Please email Customer Care today, and no later than Saturday, February 27. Include the shortage details (3 of 30 phones), product condition, tracking number, contact name, and phone number where the packaging is. Did you mark the delivery receipt (POD) \\\"short\\\"? Shortages must be noted there, so please send a copy. If it wasn't marked, still report now, but this may affect your claim.\",\"dates\":{\"invoice_date\":\"2027-02-22\",\"delivery_date\":\"2027-02-26\"},\"time_limits\":[{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false},{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

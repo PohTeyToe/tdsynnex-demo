@@ -1,0 +1,10 @@
+{
+ "email": "n4",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 3.1,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"partnerfirst-1\",\"quote\":\"Check order statuses and download invoices\"}],\"reply\":\"Hello,\\n\\nThank you for your message about PO 55310. I don't have a ship date for your backordered switches, so I'm passing your question to a member of our Customer Care team to check.\\n\\nIn the meantime, if you have PartnerFirst Commerce access, you can use it to check your order status.\\n\\nKind regards,\\nCustomer Care\"}"
+}

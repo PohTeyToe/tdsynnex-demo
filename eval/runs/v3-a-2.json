@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.4,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Hi, please report the shortage to Customer Care now, in writing (email is best). Our freight guide allows five days, counting the delivery date, for small parcel or LTL shipments. Our terms of sale say five days from the invoice date.\\n\\nTo check where you stand, please send:\\n- Order number\\n- Delivery date\\n- Invoice date\\n- Whether the delivery receipt was marked \\\"short\\\"\\n\\nSigning without noting a shortage indicates there were no discrepancies.\"}"
+}

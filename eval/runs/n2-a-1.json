@@ -1,0 +1,10 @@
+{
+ "email": "n2",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 3.9,
+ "text": "{\"decision\":\"answer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"sendback-1\",\"quote\":\"If the return order is approved, return the product with the return merchandise authorization on the outside of the shipping box:\"},{\"passage\":\"sendback-1\",\"quote\":\"TD SYNNEX Canada Guelph\\n107 Woodlawn Rd W\\nDock 1 (Distribution Centre Returns)\\nGuelph, ON, N1H 1B4\"},{\"passage\":\"sendback-1\",\"quote\":\"All returns must be received by TD SYNNEX within 30 days from the date the RMA is issued.\"},{\"passage\":\"sendback-1\",\"quote\":\"Do not write addresses or RMA numbers on the outside of the manufacturer’s boxes.\"}],\"reply\":\"Hello,\\n\\nPlease ship your return to:\\n\\nTD SYNNEX Canada Guelph\\n107 Woodlawn Rd W\\nDock 1 (Distribution Centre Returns)\\nGuelph, ON, N1H 1B4\\n\\nPut the RMA number on the shipping box and label, not on the manufacturer's box. We must receive the return within 30 days of the RMA issue date, or it will be rejected and returned at your expense.\\n\\nThank you,\\nCustomer Care\"}"
+}

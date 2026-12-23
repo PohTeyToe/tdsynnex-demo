@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"}],\"reply\":\"Hello,\\n\\nPlease report the missing mice to Customer Care now, in writing by email. Our pages give two five-day limits: one counts from delivery (delivery day included), while our terms of sale count from the invoice date.\\n\\nTo check where you stand, please send:\\n- Order number\\n- Invoice date\\n- Delivery date\\n- Whether the delivery receipt was marked \\\"short\\\"\\n\\nThank you\",\"dates\":{\"invoice_date\":null,\"delivery_date\":null},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true},{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false}]}"
+}

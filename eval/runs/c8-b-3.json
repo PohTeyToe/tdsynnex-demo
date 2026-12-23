@@ -1,0 +1,10 @@
+{
+ "email": "c8",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 9.1,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"}],\"reply\":\"Hello,\\n\\nOur published pages conflict. The Terms of Sale allow five days from invoice date, which ended March 13. The freight guide counts five days including delivery day, which runs through March 21. I'm referring this to a colleague to confirm which applies.\\n\\nPlease report it now anyway: cshelpca@tdsynnex.com or 1 833-687-2511. Include the tracking number, package condition, contact name, phone number where the packaging is, and whether the delivery receipt was marked \\\"short.\\\"\",\"dates\":{\"invoice_date\":\"2027-03-08\",\"delivery_date\":\"2027-03-17\"},\"time_limits\":[{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false},{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

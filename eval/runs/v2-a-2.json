@@ -1,0 +1,10 @@
+{
+ "email": "v2",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.6,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"}],\"reply\":\"Our Terms allow five days from the invoice date, which ended February 20. However, our freight guide counts five days including delivery day, so if it arrived February 18 or later, that window may be open. I'm passing this to a colleague to decide.\\n\\nPlease reply today with the delivery date, invoice and tracking numbers, missing part number, contact name and phone, and the delivery receipt, if available. Was it marked \\\"short\\\"?\"}"
+}

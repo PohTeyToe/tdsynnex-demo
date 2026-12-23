@@ -1,0 +1,10 @@
+{
+ "email": "o2",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 9.1,
+ "text": "{\n  \"decision\": \"answer\",\n  \"can_report\": \"yes\",\n  \"last_day\": \"2027-01-24\",\n  \"citations\": [\n    {\"passage\": \"terms-8\", \"quote\": \"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},\n    {\"passage\": \"terms-8\", \"quote\": \"Buyer shall provide such notice in writing and with reasonable detail\"},\n    {\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\"},\n    {\"passage\": \"claims-2\", \"quote\": \"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},\n    {\"passage\": \"claims-1\", \"quote\": \"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}\n  ],\n  \"reply\": \"Hi,\\n\\nYes, you're still in time. Please report today, and no later than January 24. Our terms count five days from the invoice date; our shortage guide counts from delivery, so use the earlier date.\\n\\nPlease reply with your invoice, tracking and part numbers, quantity missing, package and product condition, contact name, phone and the address where the packaging is. Was the delivery receipt marked \\\"short\\\"? Signing without noting a shortage may affect your claim.\"\n}"
+}

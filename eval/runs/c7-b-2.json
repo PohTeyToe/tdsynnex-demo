@@ -1,0 +1,10 @@
+{
+ "email": "c7",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.8,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"}],\"reply\":\"I can't confirm yet. The freight guide's five days from delivery end today, March 9, but our Terms of Sale count five days from invoice date, which ended March 6. I'm referring this to a colleague.\\n\\nDon't wait: report the shortage in writing today to cshelpca@tdsynnex.com, or call 1 833-687-2511. Include the 2 missing tablets, tracking number, package condition, contact name, phone number at the delivery address, and whether the delivery receipt was marked \\\"short.\\\"\",\"dates\":{\"invoice_date\":\"2027-03-01\",\"delivery_date\":\"2027-03-05\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true},{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false}]}"
+}

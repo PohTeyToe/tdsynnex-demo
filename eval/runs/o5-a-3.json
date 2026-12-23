@@ -1,0 +1,10 @@
+{
+ "email": "o5",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.3,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-03-07\",\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"Ensure you have marked the POD “short” or “damaged.”\"}],\"reply\":\"Hello,\\n\\nYes, you still have time. The last day to report is Sunday, March 7, 2027, but please don't wait.\\n\\nEmail Customer Care in writing with your order and invoice numbers, the missing part numbers and quantity, tracking number, contact name, phone number and the delivery address.\\n\\nPlease also send the signed delivery receipt and tell us whether it was marked \\\"short\\\". Our guide says signing without noting a shortage indicates there were no discrepancies, so this may affect your claim.\\n\\nKind regards,\\nCustomer Care\"}"
+}

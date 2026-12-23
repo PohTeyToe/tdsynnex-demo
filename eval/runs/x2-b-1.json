@@ -1,0 +1,10 @@
+{
+ "email": "x2",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 10.7,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":\"2027-02-14\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"}],\"reply\":\"Hello,\\n\\nI'm sorry, it is too late to report the missing projector. Our terms allow five days from the invoice date, which ended February 8. Our freight guide allows five days including the delivery date. Since you had the box by February 10, that period ended February 14 at the latest.\\n\\nUnder our terms, a delivery not reported in time is deemed accepted in full.\\n\\nKind regards,\\nCustomer Care\",\"dates\":{\"invoice_date\":\"2027-02-03\",\"delivery_date\":null},\"time_limits\":[{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false},{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

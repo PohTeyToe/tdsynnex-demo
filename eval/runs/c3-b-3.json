@@ -1,0 +1,10 @@
+{
+ "email": "c3",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Our published time limits conflict: the freight guide allows until January 24, but the terms of sale indicate January 19. I'm referring this to a colleague to confirm. Meanwhile, please send written notice today with details of the 3 missing monitors, tracking number, delivery address, contact name and phone. Was the delivery receipt (POD) marked \\\"short\\\" when signed? Please include a copy.\",\"dates\":{\"invoice_date\":\"2027-01-14\",\"delivery_date\":\"2027-01-20\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true},{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false}]}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c3",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.7,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"tracking number, contact name, and phone number where the packaging is located\"}],\"reply\":\"Hello,\\n\\nOur pages conflict: the freight guide allows reporting through January 24, but the Terms of Sale count from invoice date, ending January 19. I'm referring this to a colleague for a decision and can't yet confirm eligibility.\\n\\nPlease reply today with:\\n- Tracking number\\n- Contact name and phone number\\n- Delivery address where the packaging is\\n- Product condition\\n- Signed delivery receipt (POD), showing any \\\"short\\\" notation\\n\\nThank you,\\nCustomer Care\"}"
+}

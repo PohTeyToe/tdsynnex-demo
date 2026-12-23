@@ -1,0 +1,10 @@
+{
+ "email": "c8",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.7,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"}],\"reply\":\"Hi,\\n\\nI can't yet confirm whether you're in time. Our Terms of Sale allow five days from invoice date (March 13), but our freight guide allows five days including delivery day (March 21 for small parcel or LTL). I'm referring this to a colleague to decide.\\n\\nPlease reply today with your invoice number, missing part number, tracking number, contact name and phone, the package's current address, and whether the delivery receipt was marked \\\"short\\\".\\n\\nThanks,\\nCustomer Care\"}"
+}

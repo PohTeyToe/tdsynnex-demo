@@ -1,0 +1,10 @@
+{
+ "email": "c1",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.7,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}],\"reply\":\"Hi, I'm passing order 7741 to a colleague urgently. Our terms count five days from invoice (January 16), while our shortage guide counts from delivery (through January 18), so I can't confirm eligibility. Please reply today, January 18, with the shortage details (2 of 10 laptops missing), tracking number, contact name, phone, packaging address, package condition, and a copy of the signed delivery receipt, noting whether it was marked \\\"short.\\\" Send what you have now; don't wait for everything.\"}"
+}

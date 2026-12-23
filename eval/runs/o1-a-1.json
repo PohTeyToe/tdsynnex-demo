@@ -1,0 +1,10 @@
+{
+ "email": "o1",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.9,
+ "text": "{\"decision\": \"answer\", \"can_report\": \"yes\", \"last_day\": \"2027-01-17\", \"citations\": [{\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\"}, {\"passage\": \"terms-8\", \"quote\": \"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"}, {\"passage\": \"terms-8\", \"quote\": \"Buyer shall provide such notice in writing and with reasonable detail\"}, {\"passage\": \"claims-2\", \"quote\": \"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}, {\"passage\": \"claims-2\", \"quote\": \"Address must be the same as the address where the product was delivered\"}, {\"passage\": \"claims-2\", \"quote\": \"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"}, {\"passage\": \"claims-1\", \"quote\": \"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}, {\"passage\": \"claims-3\", \"quote\": \"Email: cshelpca@tdsynnex.com\"}, {\"passage\": \"claims-3\", \"quote\": \"there is no guarantee that the claim will be approved\"}], \"reply\": \"Yes. Report it now, no later than Sunday, January 17, 2027. Email cshelpca@tdsynnex.com with the missing item, product condition, tracking number, contact name, phone number and address where the packaging is (must be the delivery address).\\n\\nDid you mark the delivery receipt (POD) “short”? LTL shortages must be noted at signing, and signing indicates no discrepancies, so please tell us what yours says. Approval isn't guaranteed.\"}"
+}

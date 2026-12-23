@@ -1,0 +1,10 @@
+{
+ "email": "n1",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 3.8,
+ "text": "{\"decision\": \"answer\", \"can_report\": null, \"last_day\": null, \"citations\": [{\"passage\": \"sendback-1\", \"quote\": \"RMAs are only valid for 30 days.\"}, {\"passage\": \"sendback-1\", \"quote\": \"All returns must be received by TD SYNNEX within 30 days from the date the RMA is issued. RMAs received after this time frame will be rejected and returned at the sender’s expense.\"}], \"reply\": \"Hello,\\n\\nYour RMA is valid for 30 calendar days from the date it was issued. TD SYNNEX must receive the laptop within that period, so shipping it by day 30 isn't enough. Late returns are rejected and sent back at your expense.\\n\\nCheck the issue date on your RMA and count 30 days from it to find your deadline.\\n\\nKind regards,\\nCustomer Care\"}"
+}
