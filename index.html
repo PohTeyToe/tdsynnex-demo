@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five Days · a TD SYNNEX work sample</title>
-<meta name="description" content="Two published claim windows, one late box, and an assistant that knows when to stop.">
+<title>Five Days · an AI work sample for TD SYNNEX</title>
+<meta name="description" content="A recorded test of an AI assistant answering one customer question from two public pages with two deadlines.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%230b6a6b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23e2c59d'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -12,48 +12,76 @@
 <body>
 <header>
   <b>Five Days</b>
-  <span>Independent work sample by Abdallah Safi. Not affiliated with TD SYNNEX.</span>
+  <span>Independent test by Abdallah Safi. Not a TD SYNNEX system.</span>
 </header>
 <main>
   <section class="trip" aria-labelledby="h1">
     <div class="top">
-      <h1 id="h1">One claim window can close before the box arrives.</h1>
-      <div class="read" aria-live="polite">
-        <p id="lands"></p>
-        <p class="left"><span class="terms"><b id="tl"></b> <i id="tn">by the terms of sale</i></span><span class="guide"><b id="gl"></b> <i>by the claim guide</i></span></p>
+      <h1 id="h1">The AI said yes until it saw the second page.</h1>
+      <div class="panel" id="panel">
+        <p class="me">We ordered 10 laptops and only 8 were inside. I didn't count until this morning. Can I still report the shortage?</p>
+        <button class="card one" id="one" aria-pressed="false">
+          <span class="saw">Shown the claim guide</span>
+          <q>Yes, but today, January 18, is the last day to report it.</q>
+          <span class="tot"><b data-total="one"></b> said yes</span>
+        </button>
+        <button class="card two" id="two" aria-pressed="true">
+          <span class="saw">Shown the terms of sale too</span>
+          <q>Our terms count five days from invoice (January 16), while our shortage guide counts from delivery (through January 18), so I can't confirm eligibility.</q>
+          <span class="tot"><b data-total="two"></b> stopped and asked a person</span>
+        </button>
+        <p class="small">Recorded answers. Nine made-up emails, three runs each. For the first, I took the terms out.</p>
       </div>
     </div>
-    <svg id="road" role="group" aria-label="A truck leaves the TD SYNNEX warehouse at 6901 Creditview Road, Mississauga. Two rolls of tape count the days."></svg>
+    <svg id="road" role="group" aria-label="A truck drives from the TD SYNNEX warehouse at 6901 Creditview Road, Mississauga, to a customer. Two rolls of tape count the days in each document."></svg>
     <div class="foot">
-      <p class="small">Counted in calendar days, with the invoice dated the day it ships. TD SYNNEX “generally” invoices on shipment, and neither page defines “days”.</p>
-      <button id="play" class="quiet">Pause</button>
+      <div><p id="lands" aria-live="polite"></p>
+      <p class="small">Calendar days, invoice dated the day it ships. TD SYNNEX “generally” invoices on shipment; neither page defines “days”.</p></div>
+      <div class="ctl"><button id="back" class="quiet" hidden>Back to the recorded box</button><button id="play" class="quiet">Pause</button></div>
     </div>
   </section>
 
-  <section class="ask" aria-labelledby="h2">
-    <h2 id="h2">Five days from which day?</h2>
+  <section class="mail" aria-labelledby="h2">
+    <h2 id="h2">24 emails. Change the search and watch them move.</h2>
+    <div class="switches">
+      <fieldset><legend>Search</legend>
+        <label><input type="radio" name="search" value="both" checked><span>Tuned to find both pages</span></label>
+        <label><input type="radio" name="search" value="plain"><span>Customer's words only</span></label>
+      </fieldset>
+      <label class="tick"><input type="checkbox" id="check"><span>Add my date check</span></label>
+    </div>
+    <p class="learn" id="learn" aria-live="polite"></p>
+    <div class="trays" id="trays">
+      <div class="tray" data-tray="answer"><h3>Answered</h3><div></div></div>
+      <div class="tray" data-tray="ask"><h3>Asked the customer</h3><div></div></div>
+      <div class="tray" data-tray="person"><h3>Sent to a person</h3><div></div></div>
+    </div>
+    <div class="letter" id="letter"></div>
+  </section>
+
+  <section class="cost" aria-labelledby="h3">
+    <h2 id="h3">What if the customer trusts the yes?</h2>
     <form id="own" class="own" novalidate>
-      Invoiced <input type="date" name="invoice" aria-label="Invoice date" required>, landed <input type="date" name="delivery" aria-label="Delivery date" required>.
+      Invoiced <input type="date" name="invoice" aria-label="Invoice date">, landed <input type="date" name="delivery" aria-label="Delivery date">.
       I ordered <input type="number" name="ordered" min="1" max="9999" aria-label="Units ordered"> and got <input type="number" name="received" min="0" aria-label="Units received"> at $<input type="number" name="price" min="0.01" step="0.01" class="price" aria-label="Unit price"> each.
       <span id="err" role="alert"></span>
     </form>
-    <div class="days" id="days" role="radiogroup" aria-label="Day the customer reports it"></div>
-
     <div class="pair">
-      <div class="chat">
-        <p class="me" id="q"></p>
-        <article class="ans guide"><p id="ga"></p><q>within five days, including the date of delivery</q><a href="https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/">Claim guide</a></article>
-        <article class="ans terms"><p id="ta"></p><q>no later than five (5) days from invoice date</q><a href="https://www.tdsynnex.com/ca/en/terms-and-conditions.html">Terms of sale</a></article>
-        <p class="stop" id="stop"></p>
-        <p class="small">Scripted answers. The dates come from your numbers. No model runs here.</p>
+      <div>
+        <div class="days" id="days" role="radiogroup" aria-label="Day the customer reports it"></div>
+        <article class="rule guide"><p id="ga"></p><q>within five days, including the date of delivery</q><a href="https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/">Claim guide</a></article>
+        <article class="rule terms"><p id="ta"></p><q>no later than five (5) days from invoice date</q><a href="https://www.tdsynnex.com/ca/en/terms-and-conditions.html">Terms of sale</a></article>
       </div>
-      <div class="box">
+      <div>
         <svg id="carton" viewBox="-70 80 760 330" role="img"></svg>
         <div class="acts"><button id="act"></button><button id="hand">Send it to a person</button></div>
         <div id="out" aria-live="polite"></div>
       </div>
     </div>
   </section>
+  <footer>
+    <p>The emails and orders are made up. The answers are real, recorded from Claude Sonnet 5.6 on December 23, 2026: 315 runs over 24 emails. It's a small test of one model. TD SYNNEX may already have a rule that settles which date applies.</p>
+  </footer>
 </main>
 <script type="module" src="src/main.js"></script>
 </body>

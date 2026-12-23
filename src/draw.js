@@ -20,8 +20,8 @@ export function hull(points) {
 export function camera(wide, cells) {
   const k = 14 / Math.max(14, cells);
   return wide
-    ? { wide, w: 1440, h: 520, o: [150, 236], ex: [76 * k, 9 * k], ey: [-30, 38], unit: 74, slab: 1 }
-    : { wide, w: 390, h: 575, o: [212, 84], ex: [2 * k, 33 * k], ey: [-50, 9], unit: 40, slab: 1 };
+    ? { wide, w: 1440, h: 488, o: [150, 222], ex: [64 * k, 7.6 * k], ey: [-30, 38], unit: 74, slab: 1 }
+    : { wide, w: 390, h: 602, o: [212, 112], ex: [2 * k, 33 * k], ey: [-50, 9], unit: 40, slab: 1 };
 }
 export const project = (c) => (x, y, z = 0) => [
   c.o[0] + x * c.ex[0] + y * c.ey[0],

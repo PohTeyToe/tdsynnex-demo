@@ -14,8 +14,10 @@ const flat = (c, p) => {
 
 function tape(c, P, t, start, now) {
   const end = Math.min(now, start + t.cells);
-  if (end <= start) return '';
-  const [a, b] = t.y, left = start + t.cells - end;
+  const [a, b] = t.y;
+  // Dashed outline: this page hasn't been found, so its days aren't counted.
+  if (end <= start) return poly([P(start, a), P(start + t.cells, a), P(start + t.cells, b), P(start, b)], 'none', `stroke="${t.tape}" stroke-width="2" stroke-dasharray="6 6" opacity=".55"`);
+  const left = start + t.cells - end;
   let s = poly([P(start, a), P(end, a), P(end, b), P(start, b)], t.tape);
   const cell = Math.hypot(...c.ex);
   for (let i = 0; i < t.cells; i++) {
@@ -88,17 +90,17 @@ function truck(P, c, x) {
 
 export function drawRoad(svg, s, wide) {
   const cells = Math.max(14, s.shown + 5);
-  const c = camera(wide, cells), P = project(c), D = s.shown, now = s.now;
+  const c = camera(wide, cells), P = project(c), D = s.shown, now = s.now, terms = s.terms;
   svg.setAttribute('viewBox', `0 0 ${c.w} ${c.h}`);
   let g = '';
-  if (wide) g += tree(P, c, 1.4, -2.3) + tree(P, c, 11.9, -2.4, 1.15);
+  if (wide) g += tree(P, c, 1.4, -2.3) ;
   g += poly([P(-3, -0.62), P(cells + 6, -0.62), P(cells + 6, 0.62), P(-3, 0.62)], '#c2d9d6');
   for (let i = 0; i < cells; i++) g += poly([P(i + 0.28, -0.03), P(i + 0.72, -0.03), P(i + 0.72, 0.03), P(i + 0.28, 0.03)], '#fff');
   // Days when only the guide's window is still open.
   const from = Math.max(6, D), to = D + 5;
-  if (now > from && to > from) g += poly([P(from, -0.62), P(Math.min(now, to), -0.62), P(Math.min(now, to), 2.25), P(from, 2.25)], '#ffe08a', 'opacity=".62"');
+  if (terms >= 6 && now > from && to > from) g += poly([P(from, -0.62), P(Math.min(now, to), -0.62), P(Math.min(now, to), 2.25), P(from, 2.25)], '#ffe08a', 'opacity=".62"');
   g += dock(P, c);
-  g += tape(c, P, TERMS, 0, now) + tape(c, P, GUIDE, D, now);
+  g += tape(c, P, TERMS, 0, terms) + (now > D ? tape(c, P, GUIDE, D, now) : '');
 
   const step = Math.hypot(...c.ex) < (wide ? 50 : 20) ? 2 : 1;
   for (let i = 0; i < cells; i += step) {
@@ -111,11 +113,11 @@ export function drawRoad(svg, s, wide) {
   }
   g += `<g id="door" class="door" role="slider" tabindex="0" aria-label="Days from invoice to delivery" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${Math.min(9, s.trip)}" aria-valuetext="${s.trip} days, lands ${show(add(s.invoice, s.trip))}">${shop(P, c, D)}`;
   const grip = wide ? P(D + 0.58, -2.35, 1.28) : P(D + 1.0, -1.45, 1.42);
-  g += `<g class="grip" transform="translate(${grip[0]} ${grip[1]})"><rect x="-31" y="-15" width="62" height="30" rx="15"/><path d="${wide ? 'M-9-6l-7 6 7 6M9-6l7 6-7 6' : 'M-6-3l6-6 6 6M-6 3l6 6 6-6'}"/>${wide ? '<text x="42" y="6">Drag the customer further away</text>' : ''}</g></g>`;
+  g += `<g class="grip" transform="translate(${grip[0]} ${grip[1]})"><rect x="-31" y="-15" width="62" height="30" rx="15"/><path d="${wide ? 'M-9-6l-7 6 7 6M9-6l7 6-7 6' : 'M-6-3l6-6 6 6M-6 3l6 6 6-6'}"/>${wide ? `<text x="${D > 4.5 ? -42 : 42}" y="6" text-anchor="${D > 4.5 ? 'end' : 'start'}">Drag the customer</text>` : ''}</g></g>`;
   g += truck(P, c, Math.min(now, D) + (wide ? 0.45 : 0.3));
   if (now >= D && wide) g += box(P, [D + 1.3, D + 1.66, -1.0, -0.7, 0, 0.27], ['#dcb27c', '#c79658', '#a87840']);
 
-  const ends = [[6, 1.0, 'Terms of sale', 5, '#064a4c'], [D + 5, 1.86, 'Claim guide', D + 4, '#a63a10']].filter((e) => now >= e[0]).sort((p, q) => p[0] - q[0]);
+  const ends = [[6, 1.0, 'Terms of sale', 5, '#064a4c'], [D + 5, 1.86, 'Claim guide', D + 4, '#a63a10']].filter((e) => (e[1] === 1.0 ? terms : now) >= e[0]).sort((p, q) => p[0] - q[0]);
   let floor = -99;
   for (const [x, y, name, last, col] of ends) {
     const p = wide ? P(x + 0.42, y) : [4, P(x - 0.6, 2.2)[1]];

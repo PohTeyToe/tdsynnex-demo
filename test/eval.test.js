@@ -64,6 +64,14 @@ test('the page data still matches the raw runs', async () => {
   const { build } = await import('../eval/page-data.js');
   assert.equal(readFileSync(new URL('../src/recorded.json', import.meta.url), 'utf8'), build());
 });
+test('quotes on the opening screen are word for word from the recorded runs', () => {
+  const file = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  const [one, two] = [...file('../index.html').matchAll(/<span class="saw">.*?<q>(.*?)<\/q>/gs)].map((m) => m[1]);
+  const said = (p) => read(JSON.parse(file(p)).text).reply;
+  assert.ok(said('../eval/runs-removed/c1-a-2.json').includes(one));
+  assert.ok(said('../eval/runs/c1-a-2.json').includes(two));
+  assert.ok(by('c1').body.includes("I didn't count until this morning. Can I still report the shortage?"));
+});
 test('reads fenced JSON and checks quotes word for word', () => {
   assert.equal(read('```json\n{"decision":"answer"}\n```').decision, 'answer');
   const p = retrieve(by('c1').body);
