@@ -4,6 +4,9 @@ import { box, camera, hull, poly, project } from './draw.js';
 const TERMS = { tape: '#0b6a6b', dark: '#064a4c', y: [0.85, 1.4], cells: 6, first: 0 };
 const GUIDE = { tape: '#ff7a45', dark: '#c94c1c', y: [1.62, 2.17], cells: 5, first: 1 };
 
+// Furthest day the customer can be dragged. Longer trips come from the form.
+export const REACH = 9;
+
 const flat = (c, p) => {
   // Text lying on the ground: along the road when it runs across, across it when it runs down.
   const n = (v) => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l]; };
@@ -24,7 +27,7 @@ function tape(c, P, t, start, now) {
     const x = start + i;
     if (x + 0.6 > end) break;
     const p = P(x + 0.5, (a + b) / 2);
-    if (cell > 17) s += `<text class="num" transform="${flat(c, p)}" dy=".36em">${i + t.first}</text>`;
+    if (cell > 17) s += `<text class="num" style="font-size:${Math.min(c.wide ? 24 : 15, cell * 0.55)}px" transform="${flat(c, p)}" dy=".36em">${i + t.first}</text>`;
     if (i) { const q = P(x, a), r = P(x, b); s += `<line x1="${q[0]}" y1="${q[1]}" x2="${r[0]}" y2="${r[1]}" stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 3"/>`; }
   }
   // The roll at the free end gets thinner as the days go; what's left is the cardboard core.
@@ -49,11 +52,11 @@ function tree(P, c, x, y, s = 1) {
 }
 
 function dock(P, c) {
-  const b = c.wide ? [-1.6, -0.12, -2.5, -0.75, 0, 1.15] : [-1.35, -0.2, -1.95, -0.7, 0, 1.2];
+  const k = c.size, b = c.wide ? [-1.6 * k, -0.12 * k, -2.5, -0.75, 0, 1.15] : [-1.35 * k, -0.2 * k, -1.95, -0.7, 0, 1.2];
   let s = shadow(P, [b[0], b[1] + 0.35, b[2], b[3] + 0.2]) + box(P, b, ['#e8f3f1', '#0b6a6b', '#064a4c']);
   // Loading doors on the side that faces the road.
-  for (const x of c.wide ? [-1.4, -0.75] : [-1.15]) {
-    const w = c.wide ? 0.46 : 0.75;
+  for (const x of c.wide ? [-1.4 * k, -0.75 * k] : [-1.15 * k]) {
+    const w = (c.wide ? 0.46 : 0.75) * k;
     s += poly([P(x, b[3], 0.1), P(x + w, b[3], 0.1), P(x + w, b[3], 0.72), P(x, b[3], 0.72)], '#d7e9e6');
     for (const z of [0.25, 0.4, 0.55]) { const q = P(x, b[3], z), r = P(x + w, b[3], z); s += `<line x1="${q[0]}" y1="${q[1]}" x2="${r[0]}" y2="${r[1]}" stroke="#8fb7b3" stroke-width="1.5"/>`; }
   }
@@ -61,22 +64,22 @@ function dock(P, c) {
 }
 
 function shop(P, c, x) {
-  const w = c.wide ? 1.15 : 1.7, y0 = c.wide ? -2.35 : -2.0, y1 = -0.85, z = c.wide ? 0.95 : 1.0;
+  const k = c.size, w = (c.wide ? 1.15 : 1.7) * k, y0 = c.wide ? -2.35 : -2.0, y1 = -0.85, z = c.wide ? 0.95 : 1.0;
   let s = shadow(P, [x, x + w + 0.3, y0, y1 + 0.2]) + box(P, [x, x + w, y0, y1, 0, z], ['#fff6e6', '#ffd08a', '#eeb05c']);
   if (c.wide) {
-    const f = (a, b, lo, hi, col) => poly([P(x + a, y1, lo), P(x + b, y1, lo), P(x + b, y1, hi), P(x + a, y1, hi)], col);
+    const f = (a, b, lo, hi, col) => poly([P(x + a * k, y1, lo), P(x + b * k, y1, lo), P(x + b * k, y1, hi), P(x + a * k, y1, hi)], col);
     s += f(0.62, 0.98, 0, 0.66, '#a8431d') + f(0.12, 0.5, 0.24, 0.62, '#e4f5f3');
     s += poly([P(x + 0.03, y1, 0.82), P(x + w - 0.03, y1, 0.82), P(x + w - 0.03, y1 + 0.34, 0.68), P(x + 0.03, y1 + 0.34, 0.68)], '#ff7a45');
   } else {
     const X = x + w, f = (a, b, lo, hi, col) => poly([P(X, a, lo), P(X, b, lo), P(X, b, hi), P(X, a, hi)], col);
     s += f(-1.75, -1.35, 0, 0.7, '#a8431d') + f(-1.2, -0.95, 0.3, 0.66, '#e4f5f3');
-    s += poly([P(X, y0 + 0.05, 0.9), P(X, y1 - 0.05, 0.9), P(X + 0.3, y1 - 0.05, 0.76), P(X + 0.3, y0 + 0.05, 0.76)], '#ff7a45');
+    s += poly([P(X, y0 + 0.05, 0.9), P(X, y1 - 0.05, 0.9), P(X + 0.3 * k, y1 - 0.05, 0.76), P(X + 0.3 * k, y0 + 0.05, 0.76)], '#ff7a45');
   }
   return s;
 }
 
 function truck(P, c, x) {
-  const L = c.wide ? 1 : 1.9, a = x - 0.5 * L;
+  const L = (c.wide ? 1 : 1.9) * c.size, a = x - 0.5 * L;
   let s = shadow(P, [a, a + 1.12 * L, -0.32, 0.5]);
   const wheel = (wx) => { const p = P(a + wx * L, 0.36, 0.08), r = c.wide ? 8 : 5; return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#173234"/><circle cx="${p[0]}" cy="${p[1]}" r="${r * 0.4}" fill="#dfeceb"/>`; };
   s += box(P, [a, a + 0.72 * L, -0.34, 0.34, 0.12, 0.82], ['#ffffff', '#f0f7f6', '#cfe2df']);
@@ -94,35 +97,38 @@ export function drawRoad(svg, s, wide) {
   svg.setAttribute('viewBox', `0 0 ${c.w} ${c.h}`);
   let g = '';
   if (wide) g += tree(P, c, 1.4, -2.3) ;
-  g += poly([P(-3, -0.62), P(cells + 6, -0.62), P(cells + 6, 0.62), P(-3, 0.62)], '#c2d9d6');
-  for (let i = 0; i < cells; i++) g += poly([P(i + 0.28, -0.03), P(i + 0.72, -0.03), P(i + 0.72, 0.03), P(i + 0.28, 0.03)], '#fff');
+  // On a wide screen the road carries on to the page edge, below the answer.
+  const far = wide ? 1700 / c.ex[0] : cells + 6, near = wide ? -260 / c.ex[0] : -4 * c.size;
+  if (!wide) for (let i = 0; i <= cells; i++) { const a = P(i, 2.2), b = P(i, -2.5); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#0b3f41" stroke-opacity=".1"/>`; }
+  g += poly([P(near, -0.62), P(far, -0.62), P(far, 0.62), P(near, 0.62)], '#c2d9d6');
+  for (let i = 0; i < far - 1; i++) g += poly([P(i + 0.28, -0.03), P(i + 0.72, -0.03), P(i + 0.72, 0.03), P(i + 0.28, 0.03)], '#fff');
   // Days when only the guide's window is still open.
   const from = Math.max(6, D), to = D + 5;
   if (terms >= 6 && now > from && to > from) g += poly([P(from, -0.62), P(Math.min(now, to), -0.62), P(Math.min(now, to), 2.25), P(from, 2.25)], '#ffe08a', 'opacity=".62"');
   g += dock(P, c);
   g += tape(c, P, TERMS, 0, terms) + (now > D ? tape(c, P, GUIDE, D, now) : '');
 
-  const step = Math.hypot(...c.ex) < (wide ? 50 : 20) ? 2 : 1;
+  const step = Math.hypot(...c.ex) < (wide ? 30 : 20) ? 2 : 1;
+  let month = '';
   for (let i = 0; i < cells; i += step) {
-    const t = add(s.invoice, i), p = P(i + 0.5, wide ? 2.62 : -0.88);
-    if (!wide && i < D + 3.4 && i > D - 0.6) continue;
-    const [wd, mo, d] = show(t).split(' ');
-    g += wide
-      ? `<text class="day" x="${p[0]}" y="${p[1]}">${wd}<tspan x="${p[0]}" dy="1.15em" class="dn">${d}</tspan></text>`
-      : `<text class="day left" x="${p[0]}" y="${p[1] + 4}">${wd} ${d}</text>`;
+    const p = P(i + 0.5, wide ? 2.72 : -2.75), [, mo, d] = show(add(s.invoice, i)).split(' ');
+    // Down a phone the month sits on its own line above, so the day before it gives way.
+    if (!wide && Math.hypot(...c.ex) < 32 && show(add(s.invoice, i + step)).split(' ')[1] !== mo) continue;
+    g += `<text class="day" x="${p[0]}" y="${p[1] + 5}">${d}${mo === month ? '' : `<tspan x="${p[0]}" dy="${wide ? 1.1 : -1.05}em">${mo}</tspan>`}</text>`;
+    month = mo;
   }
-  g += `<g id="door" class="door" role="slider" tabindex="0" aria-label="Days from invoice to delivery" aria-valuemin="0" aria-valuemax="9" aria-valuenow="${Math.min(9, s.trip)}" aria-valuetext="${s.trip} days, lands ${show(add(s.invoice, s.trip))}">${shop(P, c, D)}`;
-  const grip = wide ? P(D + 0.58, -2.35, 1.28) : P(D + 1.0, -1.45, 1.42);
-  g += `<g class="grip" transform="translate(${grip[0]} ${grip[1]})"><rect x="-31" y="-15" width="62" height="30" rx="15"/><path d="${wide ? 'M-9-6l-7 6 7 6M9-6l7 6-7 6' : 'M-6-3l6-6 6 6M-6 3l6 6 6-6'}"/>${wide ? `<text x="${D > 4.5 ? -42 : 42}" y="6" text-anchor="${D > 4.5 ? 'end' : 'start'}">Drag the customer</text>` : ''}</g></g>`;
-  g += truck(P, c, Math.min(now, D) + (wide ? 0.45 : 0.3));
-  if (now >= D && wide) g += box(P, [D + 1.3, D + 1.66, -1.0, -0.7, 0, 0.27], ['#dcb27c', '#c79658', '#a87840']);
+  g += `<g id="door" class="door" role="slider" tabindex="0" aria-label="Days from invoice to delivery" aria-valuemin="0" aria-valuemax="${Math.max(REACH, s.trip)}" aria-valuenow="${s.trip}" aria-valuetext="${s.trip} days, lands ${show(add(s.invoice, s.trip))}">${shop(P, c, D)}`;
+  const grip = wide ? P(D + 0.58 * c.size, -2.35, 1.3) : P(D + 1.0 * c.size, -1.45, 1.42);
+  g += `<g class="grip" transform="translate(${grip[0]} ${grip[1]})"><rect x="${wide ? -52 : -43}" y="-16" width="${wide ? 104 : 86}" height="32" rx="16"/><path d="${wide ? 'M-32-6l-7 6 7 6M32-6l7 6-7 6' : 'M-31-3l6-6 6 6M-31 3l6 6 6-6'}"/><text x="${wide ? 0 : 11}" y="6">Drag</text></g></g>`;
+  g += truck(P, c, Math.min(now, D) + (wide ? 0.45 : 0.3) * c.size);
+  if (now >= D && wide) g += box(P, [D + 1.3 * c.size, D + 1.66 * c.size, -1.0, -0.7, 0, 0.27], ['#dcb27c', '#c79658', '#a87840']);
 
-  const ends = [[6, 1.0, 'Terms of sale', 5, '#064a4c'], [D + 5, 1.86, 'Claim guide', D + 4, '#a63a10']].filter((e) => (e[1] === 1.0 ? terms : now) >= e[0]).sort((p, q) => p[0] - q[0]);
+  const ends = [terms >= 6 && [6, 1.2, 'Terms', 5, '#064a4c'], now >= D + 5 && [D + 5, 2.05, 'Guide', D + 4, '#a63a10']].filter(Boolean).sort((p, q) => p[0] - q[0]);
   let floor = -99;
   for (const [x, y, name, last, col] of ends) {
-    const p = wide ? P(x + 0.42, y) : [4, P(x - 0.6, 2.2)[1]];
-    if (!wide) { p[1] = Math.max(p[1], floor); floor = p[1] + 36; }
-    g += `<text class="tag" x="${p[0]}" y="${p[1]}" fill="${col}">${name}<tspan x="${p[0]}" dy="1.2em">${wide ? 'closes ' : ''}${show(add(s.invoice, Math.round(last)))}</tspan></text>`;
+    const p = wide ? P(x, y) : [20, P(x - 0.6, 2.2)[1]], when = show(add(s.invoice, Math.round(last))).slice(4);
+    if (!wide) { p[1] = Math.max(p[1], floor); floor = p[1] + 40; }
+    g += `<text class="tag" x="${p[0] + (wide ? 22 : 0)}" y="${p[1]}" fill="${col}">${name}${wide ? ` ${when}` : `<tspan x="${p[0]}" dy="1.2em">${when}</tspan>`}</text>`;
   }
   svg.innerHTML = g;
   return c;

@@ -1,5 +1,5 @@
 import { add, between, check, iso, parse, reportOn, show, windows } from './dates.js';
-import { dayAt, drawRoad } from './road.js';
+import { dayAt, drawRoad, REACH } from './road.js';
 import { drawCarton } from './carton.js';
 import { mailbox } from './mail.js';
 
@@ -9,8 +9,8 @@ const wide = matchMedia('(min-width: 720px)');
 const form = $('own'), road = $('road');
 
 // The recorded email this page opens on.
-const BOX = { invoice: parse('2027-01-11'), trip: 3 };
-const s = { ...BOX, ordered: 10, received: 8, price: 1199, report: 7, choice: null };
+const BOX = { invoice: parse('2027-01-11'), trip: 3, ordered: 10, received: 8, price: 1199 };
+const s = { ...BOX, report: 7, choice: null };
 const v = { shown: 3, now: 0, terms: 0, seal: 0, saw: 1, playing: !still.matches };
 let cam, w, drag = null;
 
@@ -30,8 +30,12 @@ function text() {
   w = windows(s.invoice, add(s.invoice, s.trip));
   const landed = add(s.invoice, s.trip), on = add(s.invoice, s.report), r = reportOn(on, w);
   const left = w.termsLeft > 0 ? `${day(w.termsLeft)} left` : w.termsLeft === 0 ? 'last day is today' : `closed ${day(-w.termsLeft)} earlier`;
-  $('lands').innerHTML = `Box lands ${show(landed)}. <b class="t">Terms: ${left}.</b> <b class="g">Guide: ${day(w.guideLeft)} left.</b>`;
-  $('back').hidden = s.trip === BOX.trip && s.invoice === BOX.invoice;
+  const own = Object.keys(BOX).some((k) => s[k] !== BOX[k]);
+  $('back').hidden = !own;
+  $('panel').classList.toggle('stale', own);
+  $('lands').innerHTML = !own ? '' : `Box lands ${show(landed)}. <b class="t">Terms: ${left}.</b> <b class="g">Guide: ${day(w.guideLeft)} left.</b>`
+    + (w.apart > 0 ? ` Reported ${show(w.guideLast).slice(4)}, the terms call it “an acceptance in full”: ${missing()} missing at ${s.price === BOX.price ? 'an example' : 'your'} price.` : '');
+  note();
 
   const lost = s.ordered - s.received;
   $('ga').textContent = `${r.guide ? 'Open until' : 'Closed'} ${show(w.guideLast)}`;
@@ -40,10 +44,11 @@ function text() {
 
   const out = $('out');
   if (!s.choice) out.innerHTML = `<p><b>${missing()}</b> of missing units, box still open.</p>`;
+  else if (s.choice === 'hand' && r.agree) out.innerHTML = `<div class="slip"><b>Nothing to settle here</b><p>${r.terms ? `Both pages leave time on ${show(on)}` : `Both pages had closed by ${show(on)}`}, so the assistant can answer.</p></div>`;
   else if (s.choice === 'hand') out.innerHTML = `<div class="slip"><b>For a person to decide</b><p>${units(lost)}, ${missing()}. Reported ${show(on)}.</p>
     <p>Guide: until ${show(w.guideLast)}. Terms: until ${show(w.termsLast)}.</p>
     <p>The terms add: “No other agreement, statement or promise modifies these Terms and Conditions unless it is in writing and signed by both parties.” Their order of precedence doesn't list the guide.</p>
-    <p>Their template asks for the manufacturer label and packing slip.</p><code>SS_Shortage_Stock · _619_Did_not_receive_QTY_ordered</code></div>`;
+    <p>Your <a href="https://www.tdsynnex.com/na/ca/td-synnex-customer-care/wp-content/uploads/sites/146/2025/07/Customer-Batch-Request-Create-Template.xlsx">request template</a> files this as a stock shortage, quantity ordered not received. It asks for the manufacturer label and packing slip.</p></div>`;
   else if (r.terms) out.innerHTML = `<p><b>${missing()}</b> reported in time under ${r.guide ? 'both documents' : 'the terms'}.</p>`;
   else out.innerHTML = `<p><b>${missing()} taped shut.</b> ${r.guide ? 'On time by the guide. ' : ''}Under the terms, missing the ${show(w.termsLast)} notice “is deemed an acceptance in full of any such delivery”.</p>`;
   $('hand').setAttribute('aria-pressed', s.choice === 'hand');
@@ -78,7 +83,7 @@ function tick(t) {
   if (Math.abs(s.trip - v.shown) < 0.004) v.shown = s.trip;
   // The trip plays with only the claim guide in view, then the second page arrives.
   if (v.playing) {
-    if (v.now < end()) v.now = Math.min(end(), v.now + dt * 2.6);
+    if (v.now < end()) v.now = Math.min(end(), v.now + dt * 3);
     else { v.rest += dt; if (v.rest > 0.9) see(2); }
     if (v.saw === 2 && v.terms >= 6) v.playing = false;
   }
@@ -96,18 +101,23 @@ let paused = false;
 const controls = () => { $('play').textContent = v.playing ? 'Pause' : paused ? 'Play' : 'Replay'; };
 function see(n) {
   v.saw = n;
-  $('panel').classList.toggle('first', n === 1);
-  $('one').setAttribute('aria-pressed', n === 1);
-  $('two').setAttribute('aria-pressed', n === 2);
+  $('panel').dataset.saw = n;
+  $('pull').textContent = n === 2 ? 'Pull away' : 'Put back';
+  $('pull').setAttribute('aria-label', n === 2 ? 'Pull away the terms of sale' : 'Put back the terms of sale');
+  note();
+}
+function note() {
+  $('note').textContent = $('panel').classList.contains('stale') ? 'Recorded for the Jan 14 box'
+    : v.saw === 1 ? 'Recorded: terms taken out on purpose, 9 made-up emails, 3 runs each' : 'Recorded: 9 made-up emails, 3 runs each';
 }
 // Any change by hand ends the opening animation and shows the finished picture.
-function settle() { v.playing = false; paused = false; v.now = end(); if (v.saw === 1) see(2); }
+function settle() { if ((v.playing || paused) && v.saw === 1) see(2); v.playing = false; paused = false; v.now = end(); }
 function wake() { if (!frame) frame = requestAnimationFrame(tick); }
 
 function update() { text(); carton(); wake(); }
 
 function moveTo(n) {
-  n = Math.max(0, Math.min(9, n));
+  n = Math.max(0, Math.min(Math.max(REACH, s.trip), n));
   if (n === s.trip) return;
   s.trip = n; settle(); s.report = n + 4; s.choice = null;
   $('err').textContent = '';
@@ -129,7 +139,7 @@ road.addEventListener('keydown', (e) => {
   const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
   if (!by && e.key !== 'Home' && e.key !== 'End') return;
   e.preventDefault();
-  moveTo(e.key === 'Home' ? 0 : e.key === 'End' ? 9 : s.trip + by);
+  moveTo(e.key === 'Home' ? 0 : e.key === 'End' ? REACH : s.trip + by);
 });
 
 $('play').onclick = () => {
@@ -139,8 +149,12 @@ $('play').onclick = () => {
   else { v.now = 0; v.terms = 0; v.rest = 0; v.playing = true; see(1); }
   last = 0; controls(); wake();
 };
-for (const [id, n] of [['one', 1], ['two', 2]]) $(id).onclick = () => { settle(); see(n); last = 0; wake(); };
-$('back').onclick = () => { Object.assign(s, BOX, { report: 7, choice: null }); $('err').textContent = ''; settle(); fill(); update(); $('play').focus({ preventScroll: true }); };
+$('pull').onclick = () => {
+  const n = v.saw === 2 ? 1 : 2;
+  settle(); see(n); last = 0; wake();
+  $('flip').textContent = $('panel').querySelector(n === 1 ? '.one' : '.two').textContent;
+};
+$('back').onclick = () => { Object.assign(s, BOX, { report: 7, choice: null }); $('err').textContent = ''; settle(); see(2); fill(); update(); $('play').focus({ preventScroll: true }); };
 
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('input', () => {
@@ -175,10 +189,7 @@ see(still.matches ? 2 : 1);
 fill(); update();
 fetch('src/recorded.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(({ opening, emails }) => {
-    for (const b of document.querySelectorAll('[data-total]')) b.textContent = `${opening[b.dataset.total]} of ${opening.runs}`;
+    for (const b of document.querySelectorAll('[data-total]')) b.textContent = `${opening[b.dataset.total]} of ${opening.of}`;
     mailbox(emails, still);
   })
-  .catch(() => {
-    $('learn').textContent = 'The recorded emails did not load. Refresh to try again.';
-    for (const b of document.querySelectorAll('.tot')) b.hidden = true;
-  });
+  .catch(() => { $('learn').textContent = 'The recorded emails did not load. Refresh to try again.'; });

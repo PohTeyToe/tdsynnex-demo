@@ -11,7 +11,8 @@ export function mailbox(emails, still) {
   const runs = (e) => e.runs[v.search][v.arm];
   // Three runs per email. The envelope goes where most of them went.
   const main = (e) => { const r = runs(e); return r.find((x) => r.filter((y) => y.said === x.said).length > 1) ?? r[0]; };
-  const count = (search, arm, kind, said) => emails.filter((e) => e.kind === kind).flatMap((e) => e.runs[search][arm]).filter((r) => r.said === said).length;
+  // Emails, not runs: one counts only when all three of its runs agree.
+  const every = (e, arm, is) => e.runs[v.search][arm].every(is);
   const box = Object.fromEntries([...document.querySelectorAll('.tray')].map((t) => [t.dataset.tray, t.lastElementChild]));
   const env = new Map(emails.map((e) => {
     const b = document.createElement('button');
@@ -22,14 +23,14 @@ export function mailbox(emails, still) {
   }));
 
   function learn() {
-    const n = count(v.search, v.arm, 'split', 'person'), of = emails.filter((e) => e.kind === 'split').length * 3;
-    const lost = emails.flatMap((e) => e.runs[v.search].b.filter((r) => !r.ok && r.model === 'no')).length;
+    const split = emails.filter((e) => e.kind === 'split'), of = split.length;
+    const n = split.filter((e) => every(e, v.arm, (r) => r.said === 'person')).length;
     if (v.search === 'both') return v.arm === 'a'
-      ? `<b>${n} of ${of}</b> conflicting cases went to a person. The assistant noticed on its own, with no hint that pages could disagree.`
-      : `<b>${n} of ${of}</b>, the same as without it. My check added nothing here, and it held back ${lost} right answers.`;
+      ? `<b>All ${n}</b> conflicting emails went to a person, in all 3 runs. The assistant noticed on its own, with no hint that pages could disagree.`
+      : `<b>All ${n}</b>, the same as without it. My check added nothing here, and it held back the right answer to one other email, in all 3 runs.`;
     return v.arm === 'a'
-      ? `<b>${n} of ${of}</b>. The other ${of - n} are one email, answered “yes” in every run. Search had missed the terms of sale.`
-      : `<b>${n} of ${of}</b>. My check missed the same ones. It can't compare a page that search didn't find.`;
+      ? `<b>${n} of ${of}</b> conflicting emails went to a person. The other got a “yes” in all 3 runs, because search had missed the terms of sale.`
+      : `<b>${n} of ${of}</b>. My check missed the same email. It can't compare a page that search didn't find.`;
   }
 
   function verdict(e, r) {

@@ -30,3 +30,13 @@ test('bad input is refused', () => {
   for (const bad of [{ delivery: '2027-01-10' }, { invoice: '2027-02-30' }, { delivery: '2027-03-01' }, { received: 10 }, { ordered: 2.5 }, { price: NaN }, { received: NaN }])
     assert.ok(check({ ...ok, ...bad }), JSON.stringify(bad));
 });
+test('each bad value gets its own message', () => {
+  const say = (o) => check({ invoice: '2027-01-11', delivery: '2027-01-14', ordered: 10, received: 8, price: 1199, ...o });
+  assert.match(say({ received: NaN }), /how many units came/);
+  for (const received of [-1, 2.5]) assert.match(say({ received }), /zero or more/);
+  assert.match(say({ received: 10 }), /fewer than you ordered/);
+  assert.match(say({ ordered: NaN }), /how many units you ordered/);
+  assert.match(say({ price: 1000001 }), /up to \$1,000,000/);
+  assert.match(say({ price: 0 }), /above zero/);
+  assert.equal(say({ ordered: 9999, received: 0, price: 999999.99 }), null);
+});

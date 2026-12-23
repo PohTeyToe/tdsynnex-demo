@@ -10,35 +10,29 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <b>Five Days</b>
-  <span>Independent test by Abdallah Safi. Not a TD SYNNEX system.</span>
-</header>
+<header>Independent test by Abdallah Safi</header>
 <main>
   <section class="trip" aria-labelledby="h1">
-    <div class="top">
-      <h1 id="h1">The AI said yes until it saw the second page.</h1>
-      <div class="panel" id="panel">
-        <p class="me">We ordered 10 laptops and only 8 were inside. I didn't count until this morning. Can I still report the shortage?</p>
-        <button class="card one" id="one" aria-pressed="false">
-          <span class="saw">Shown the claim guide</span>
-          <q>Yes, but today, January 18, is the last day to report it.</q>
-          <span class="tot"><b data-total="one"></b> said yes</span>
-        </button>
-        <button class="card two" id="two" aria-pressed="true">
-          <span class="saw">Shown the terms of sale too</span>
-          <q>Our terms count five days from invoice (January 16), while our shortage guide counts from delivery (through January 18), so I can't confirm eligibility.</q>
-          <span class="tot"><b data-total="two"></b> stopped and asked a person</span>
-        </button>
-        <p class="small">Recorded answers. Nine made-up emails, three runs each. For the first, I took the terms out.</p>
+    <h1 id="h1">The AI said yes until it saw the second page.</h1>
+    <div class="panel" id="panel" data-saw="2">
+      <p class="me">We ordered 10 laptops and only 8 were inside. … Can I still report the shortage?</p>
+      <div class="pages">
+        <span>Shown</span>
+        <a class="sheet g" href="https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/">Your public claim guide</a>
+        <div class="slot"><a class="sheet t" id="sheet" href="https://www.tdsynnex.com/ca/en/terms-and-conditions.html">Your terms of sale</a><button id="pull">Pull away</button></div>
       </div>
+      <div class="said">
+        <div class="one"><q>Yes, but today, January 18, is the last day to report it.</q><b><span data-total="one">9 of 9</span> emails told yes</b><i>With the terms: <span data-total="two">9 of 9</span> sent to a person</i></div>
+        <div class="two"><q>I can't confirm eligibility.</q><b><span data-total="two">9 of 9</span> emails sent to a person</b><i>Without the terms: <span data-total="one">9 of 9</span> yes</i></div>
+      </div>
+      <p class="small" id="note"></p>
+      <p class="sr" id="flip" aria-live="polite"></p>
     </div>
-    <svg id="road" role="group" aria-label="A truck drives from the TD SYNNEX warehouse at 6901 Creditview Road, Mississauga, to a customer. Two rolls of tape count the days in each document."></svg>
-    <div class="foot">
-      <div><p id="lands" aria-live="polite"></p>
-      <p class="small">Calendar days, invoice dated the day it ships. TD SYNNEX “generally” invoices on shipment; neither page defines “days”.</p></div>
-      <div class="ctl"><button id="back" class="quiet" hidden>Back to the recorded box</button><button id="play" class="quiet">Pause</button></div>
+    <div class="stage">
+      <svg id="road" role="group" aria-label="A truck drives from the TD SYNNEX warehouse at 6901 Creditview Road, Mississauga, to a customer. Two rolls of tape count the days in each document."></svg>
+      <div class="ctl"><button id="play" class="quiet">Pause</button><button id="back" class="quiet" hidden>Reset</button></div>
     </div>
+    <p id="lands" aria-live="polite"></p>
   </section>
 
   <section class="mail" aria-labelledby="h2">
@@ -69,7 +63,7 @@
     <div class="pair">
       <div>
         <div class="days" id="days" role="radiogroup" aria-label="Day the customer reports it"></div>
-        <article class="rule guide"><p id="ga"></p><q>within five days, including the date of delivery</q><a href="https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/">Claim guide</a></article>
+        <article class="rule guide"><p id="ga"></p><q>For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery</q><a href="https://www.tdsynnex.com/na/ca/td-synnex-customer-care/freight-damage-short-guidelines/">Claim guide</a></article>
         <article class="rule terms"><p id="ta"></p><q>no later than five (5) days from invoice date</q><a href="https://www.tdsynnex.com/ca/en/terms-and-conditions.html">Terms of sale</a></article>
       </div>
       <div>
@@ -80,7 +74,9 @@
     </div>
   </section>
   <footer>
-    <p>The emails and orders are made up. The answers are real, recorded from Claude Sonnet 5.6 on December 23, 2026: 315 runs over 24 emails. It's a small test of one model. TD SYNNEX may already have a rule that settles which date applies.</p>
+    <p>The emails and orders are made up. The answers are real, recorded from Claude Sonnet 5.6 on December 23, 2026: 315 runs over 24 emails. For the opening “yes”, I took the terms out on purpose. It's a small test of one model, and not a TD SYNNEX system. TD SYNNEX may already have a rule that settles which date applies.</p>
+    <p>I count calendar days, since neither page defines “days”, and date the invoice the day the box ships. TD SYNNEX's <a href="https://www.sec.gov/Archives/edgar/data/1177394/000162828026003598/snx-20251130.htm">10-K</a> says it “generally” invoices upon shipment.</p>
+    <p><a href="https://github.com/PohTeyToe/tdsynnex-demo">All 315 raw answers and the code</a></p>
   </footer>
 </main>
 <script type="module" src="src/main.js"></script>

@@ -17,11 +17,12 @@ export function hull(points) {
 }
 
 // Two camera angles: the road runs across a wide screen and down a phone.
+// `size` keeps the buildings and truck the same size when a long trip squeezes the days.
 export function camera(wide, cells) {
   const k = 14 / Math.max(14, cells);
   return wide
-    ? { wide, w: 1440, h: 488, o: [150, 222], ex: [64 * k, 7.6 * k], ey: [-30, 38], unit: 74, slab: 1 }
-    : { wide, w: 390, h: 602, o: [212, 112], ex: [2 * k, 33 * k], ey: [-50, 9], unit: 40, slab: 1 };
+    ? { wide, w: 960, h: 470, o: [140, 225], ex: [46 * k, 5.5 * k], ey: [-32, 42], unit: 80, size: 1.5 / k }
+    : { wide, w: 390, h: 602, o: [212, 112], ex: [2 * k, 33 * k], ey: [-50, 4], unit: 40, size: 1 / k };
 }
 export const project = (c) => (x, y, z = 0) => [
   c.o[0] + x * c.ex[0] + y * c.ey[0],

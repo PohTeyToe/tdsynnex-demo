@@ -66,11 +66,14 @@ test('the page data still matches the raw runs', async () => {
 });
 test('quotes on the opening screen are word for word from the recorded runs', () => {
   const file = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-  const [one, two] = [...file('../index.html').matchAll(/<span class="saw">.*?<q>(.*?)<\/q>/gs)].map((m) => m[1]);
+  const page = file('../index.html'), one = /class="one"><q>(.*?)<\/q>/.exec(page)[1], two = /class="two"><q>(.*?)<\/q>/.exec(page)[1];
   const said = (p) => read(JSON.parse(file(p)).text).reply;
   assert.ok(said('../eval/runs-removed/c1-a-2.json').includes(one));
   assert.ok(said('../eval/runs/c1-a-2.json').includes(two));
-  assert.ok(by('c1').body.includes("I didn't count until this morning. Can I still report the shortage?"));
+  for (const part of /class="me">(.*?)<\/p>/.exec(page)[1].split(' … ')) assert.ok(by('c1').body.includes(part), part);
+  const { opening } = JSON.parse(file('../src/recorded.json'));
+  assert.deepEqual(opening, { of: 9, one: 9, two: 9 });
+  assert.equal([...page.matchAll(/data-total="\w+">9 of 9</g)].length, 4);
 });
 test('reads fenced JSON and checks quotes word for word', () => {
   assert.equal(read('```json\n{"decision":"answer"}\n```').decision, 'answer');

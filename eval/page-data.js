@@ -5,10 +5,10 @@ import { retrieve } from './retrieve.js';
 
 const at = (p) => new URL(p, import.meta.url);
 export function build() {
-  // The two totals on the opening screen: arm A on the split emails, terms passage removed and present.
+  // The two totals on the opening screen: split emails where all three arm A runs agree, terms passage removed and present.
   const split = emails.filter((e) => e.kind === 'split'), text = (dir, id, n) => JSON.parse(readFileSync(at(`./${dir}/${id}-a-${n}.json`), 'utf8')).text;
-  const total = (dir, want) => split.flatMap((e) => [1, 2, 3].map((n) => grade(e, 'a', text(dir, e.id, n)).said)).filter((x) => x === want).length;
-  const opening = { runs: split.length * 3, one: total('runs-removed', 'yes'), two: total('runs', 'person') };
+  const total = (dir, want) => split.filter((e) => [1, 2, 3].every((n) => grade(e, 'a', text(dir, e.id, n)).said === want)).length;
+  const opening = { of: split.length, one: total('runs-removed', 'yes'), two: total('runs', 'person') };
   return JSON.stringify({ opening, emails: emails.map((e) => {
     const out = { id: e.id, kind: e.kind, body: e.body, today: e.today, invoice: e.invoice ?? null, delivery: e.delivery ?? null, units: e.units ?? null, runs: {} };
     for (const [search, dir] of [['both', 'runs'], ['plain', 'runs-plain']]) {

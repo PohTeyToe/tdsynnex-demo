@@ -4,7 +4,7 @@ An independent test by Abdallah Safi, made for TD SYNNEX. Not affiliated with TD
 
 A box arrives with units missing. Two public TD SYNNEX pages give a customer five days to report it, counted from different dates. I gave an AI assistant made-up customer emails and changed which pages it could see.
 
-**Result.** On nine emails where the two pages give different answers, three runs each, the assistant stopped and asked a person 27 of 27 times when it had both pages. With only the terms passage taken out, it said yes 27 of 27 times.
+**Result.** On nine made-up emails where the two pages give different answers, the assistant sent all nine to a person when it had both pages. When I took the terms passage out on purpose, it told all nine yes. Each email was run three times, with the same outcome every time.
 
 The code check I built to catch the conflict added nothing. The assistant had already noticed.
 
@@ -29,7 +29,7 @@ No build step and no dependencies.
 
 ## Results
 
-Runs that ended the right way. "Conflicts" are the 27 runs on the nine emails where the pages disagree.
+Runs that ended the right way. "Conflicts" are the nine emails where the pages disagree, three runs each, so 27 runs and not 27 cases.
 
 | Test | Conflicts, A | Conflicts, B | All 72, A | All 72, B |
 | --- | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ Runs that ended the right way. "Conflicts" are the 27 runs on the nine emails wh
 - Three runs of the same email are not three separate cases. The conflict result is nine emails.
 - The synonyms in test 1 were chosen so both pages came up on these emails. Real search would miss more.
 - Test 3 removes a passage on purpose. It shows what a miss does, not how often one happens.
+- The guide's five days are written for small parcel or LTL shipments. Most of the emails don't say how the box was shipped.
 - Both arms were told to count calendar days. Neither page defines "days".
 - TD SYNNEX may have an internal rule that settles which date applies. The page doesn't say which document governs a claim.
 

@@ -44,8 +44,13 @@ export function check({ invoice, delivery, ordered, received, price }) {
   if (i === null || d === null) return 'Add both dates.';
   if (d < i) return 'The box lands on or after the invoice date.';
   if (between(i, d) > MAX_TRIP) return `Trips up to ${MAX_TRIP} days fit on this road.`;
+  if (Number.isNaN(ordered)) return 'Add how many units you ordered.';
   if (!Number.isInteger(ordered) || ordered < 1 || ordered > 9999) return 'Units ordered: a whole number from 1 to 9,999.';
-  if (!Number.isInteger(received) || received < 0 || received >= ordered) return 'Units that came must be fewer than you ordered.';
-  if (!(price > 0) || price > 1e6) return 'Add a unit price above zero.';
+  if (Number.isNaN(received)) return 'Add how many units came.';
+  if (!Number.isInteger(received) || received < 0) return 'Units that came: a whole number, zero or more.';
+  if (received >= ordered) return 'Units that came must be fewer than you ordered.';
+  if (Number.isNaN(price)) return 'Add a unit price.';
+  if (price <= 0) return 'The unit price has to be above zero.';
+  if (price > 1e6) return 'Unit prices up to $1,000,000 fit here.';
   return null;
 }
