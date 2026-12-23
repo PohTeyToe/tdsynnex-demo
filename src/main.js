@@ -22,7 +22,7 @@ const missing = () => money((s.ordered - s.received) * s.price);
 function drawTrip() {
   // The door is redrawn every frame, so keyboard focus has to be handed to the new one.
   const held = document.activeElement?.id === 'door';
-  cam = drawRoad(road, { ...s, shown: v.shown, now: v.now, terms: v.terms }, wide.matches);
+  cam = drawRoad(road, { ...s, money: missing(), shown: v.shown, now: v.now, terms: v.terms }, wide.matches);
   if (held) $('door').focus({ preventScroll: true });
 }
 
@@ -98,7 +98,8 @@ function tick(t) {
   else last = 0;
 }
 let paused = false;
-const controls = () => { $('play').textContent = v.playing ? 'Pause' : paused ? 'Play' : 'Replay'; };
+// With reduced motion there is nothing to play; the page button shows both answers.
+const controls = () => { $('play').hidden = still.matches; $('play').textContent = v.playing ? 'Pause' : paused ? 'Play' : 'Replay'; };
 function see(n) {
   v.saw = n;
   $('panel').dataset.saw = n;
@@ -108,7 +109,7 @@ function see(n) {
 }
 function note() {
   $('note').textContent = $('panel').classList.contains('stale') ? 'Recorded for the Jan 14 box'
-    : v.saw === 1 ? 'Recorded: terms taken out on purpose, 9 made-up emails, 3 runs each' : 'Recorded: 9 made-up emails, 3 runs each';
+    : v.saw === 1 ? 'Recorded. I took the terms out on purpose, but plain search missed them for this email too: 3 of 3 runs said yes.' : 'Made-up emails, 3 recorded runs each';
 }
 // Any change by hand ends the opening animation and shows the finished picture.
 function settle() { if ((v.playing || paused) && v.saw === 1) see(2); v.playing = false; paused = false; v.now = end(); }
@@ -145,16 +146,15 @@ road.addEventListener('keydown', (e) => {
 $('play').onclick = () => {
   if (v.playing) { v.playing = false; paused = true; }
   else if (paused) { v.playing = true; paused = false; }
-  else if (still.matches) see(v.saw === 1 ? 2 : 1);
   else { v.now = 0; v.terms = 0; v.rest = 0; v.playing = true; see(1); }
   last = 0; controls(); wake();
 };
 $('pull').onclick = () => {
   const n = v.saw === 2 ? 1 : 2;
   settle(); see(n); last = 0; wake();
-  $('flip').textContent = $('panel').querySelector(n === 1 ? '.one' : '.two').textContent;
+  $('flip').textContent = [...$('panel').querySelector(n === 1 ? '.one' : '.two').children].map((e) => e.textContent.replace(/\.$/, '')).join('. ');
 };
-$('back').onclick = () => { Object.assign(s, BOX, { report: 7, choice: null }); $('err').textContent = ''; settle(); see(2); fill(); update(); $('play').focus({ preventScroll: true }); };
+$('back').onclick = () => { Object.assign(s, BOX, { report: 7, choice: null }); $('err').textContent = ''; settle(); see(2); fill(); update(); $(still.matches ? 'pull' : 'play').focus({ preventScroll: true }); };
 
 form.addEventListener('submit', (e) => e.preventDefault());
 form.addEventListener('input', () => {
@@ -189,7 +189,7 @@ see(still.matches ? 2 : 1);
 fill(); update();
 fetch('src/recorded.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(({ opening, emails }) => {
-    for (const b of document.querySelectorAll('[data-total]')) b.textContent = `${opening[b.dataset.total]} of ${opening.of}`;
+    for (const b of document.querySelectorAll('[data-total]')) b.textContent = opening[b.dataset.total] === opening.of ? `All ${opening.of}` : `${opening[b.dataset.total]} of ${opening.of}`;
     mailbox(emails, still);
   })
   .catch(() => { $('learn').textContent = 'The recorded emails did not load. Refresh to try again.'; });

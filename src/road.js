@@ -81,7 +81,7 @@ function shop(P, c, x) {
 function truck(P, c, x) {
   const L = (c.wide ? 1 : 1.9) * c.size, a = x - 0.5 * L;
   let s = shadow(P, [a, a + 1.12 * L, -0.32, 0.5]);
-  const wheel = (wx) => { const p = P(a + wx * L, 0.36, 0.08), r = c.wide ? 8 : 5; return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#173234"/><circle cx="${p[0]}" cy="${p[1]}" r="${r * 0.4}" fill="#dfeceb"/>`; };
+  const wheel = (wx) => { const p = P(a + wx * L, 0.36, 0.08), r = c.wide ? 10 : 5; return `<circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#173234"/><circle cx="${p[0]}" cy="${p[1]}" r="${r * 0.4}" fill="#dfeceb"/>`; };
   s += box(P, [a, a + 0.72 * L, -0.34, 0.34, 0.12, 0.82], ['#ffffff', '#f0f7f6', '#cfe2df']);
   s += poly([P(a, 0.34, 0.32), P(a + 0.72 * L, 0.34, 0.32), P(a + 0.72 * L, 0.34, 0.46), P(a, 0.34, 0.46)], '#8fcf4f');
   s += box(P, [a + 0.75 * L, a + 1.05 * L, -0.31, 0.31, 0.1, 0.58], ['#12898a', '#0b6a6b', '#064a4c']);
@@ -96,7 +96,7 @@ export function drawRoad(svg, s, wide) {
   const c = camera(wide, cells), P = project(c), D = s.shown, now = s.now, terms = s.terms;
   svg.setAttribute('viewBox', `0 0 ${c.w} ${c.h}`);
   let g = '';
-  if (wide) g += tree(P, c, 1.4, -2.3) ;
+  if (wide) g += tree(P, c, 1.5, -2.3, 1.25);
   // On a wide screen the road carries on to the page edge, below the answer.
   const far = wide ? 1700 / c.ex[0] : cells + 6, near = wide ? -260 / c.ex[0] : -4 * c.size;
   if (!wide) for (let i = 0; i <= cells; i++) { const a = P(i, 2.2), b = P(i, -2.5); g += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#0b3f41" stroke-opacity=".1"/>`; }
@@ -104,18 +104,23 @@ export function drawRoad(svg, s, wide) {
   for (let i = 0; i < far - 1; i++) g += poly([P(i + 0.28, -0.03), P(i + 0.72, -0.03), P(i + 0.72, 0.03), P(i + 0.28, 0.03)], '#fff');
   // Days when only the guide's window is still open.
   const from = Math.max(6, D), to = D + 5;
-  if (terms >= 6 && now > from && to > from) g += poly([P(from, -0.62), P(Math.min(now, to), -0.62), P(Math.min(now, to), 2.25), P(from, 2.25)], '#ffe08a', 'opacity=".62"');
+  const gap = terms >= 6 && now > from && to > from;
+  if (gap) g += poly([P(from, -0.62), P(Math.min(now, to), -0.62), P(Math.min(now, to), 2.25), P(from, 2.25)], '#ffe08a', 'opacity=".62"');
   g += dock(P, c);
   g += tape(c, P, TERMS, 0, terms) + (now > D ? tape(c, P, GUIDE, D, now) : '');
 
-  const step = Math.hypot(...c.ex) < (wide ? 30 : 20) ? 2 : 1;
-  let month = '';
-  for (let i = 0; i < cells; i += step) {
-    const p = P(i + 0.5, wide ? 2.72 : -2.75), [, mo, d] = show(add(s.invoice, i)).split(' ');
-    // Down a phone the month sits on its own line above, so the day before it gives way.
-    if (!wide && Math.hypot(...c.ex) < 32 && show(add(s.invoice, i + step)).split(' ')[1] !== mo) continue;
-    g += `<text class="day" x="${p[0]}" y="${p[1] + 5}">${d}${mo === month ? '' : `<tspan x="${p[0]}" dy="${wide ? 1.1 : -1.05}em">${mo}</tspan>`}</text>`;
-    month = mo;
+  // Dates. The three days the story turns on are always shown and named.
+  const cell = Math.hypot(...c.ex), named = [[0, 'Invoiced'], [s.trip, 'Delivered'], [s.report, 'Email']], days = named.map(([i]) => i);
+  const label = (i) => show(add(s.invoice, i)).split(' ').slice(1);
+  // Room a date needs either side of it. The first of a month carries the month's name.
+  const room = (i) => (!wide ? 9 : i === 0 || label(i)[1] === '1' ? 25 : 14);
+  const kept = [...new Set(days)];
+  for (let i = 0; i < cells; i++) if (kept.every((d) => Math.abs(d - i) * cell >= room(d) + room(i))) kept.push(i);
+  let month = '', before = -99;
+  for (const i of kept.sort((p, q) => p - q)) {
+    const p = wide ? P(i + 0.5, 2.72) : [382, P(i + 0.5, -2.75)[1]], [mo, d] = label(i);
+    g += `<text class="day" x="${p[0]}" y="${p[1] + 5}">${mo === month || (wide && (i - before) * cell < 36) ? '' : `<tspan class="mo">${mo}</tspan> `}${d}</text>`;
+    month = mo; before = i;
   }
   g += `<g id="door" class="door" role="slider" tabindex="0" aria-label="Days from invoice to delivery" aria-valuemin="0" aria-valuemax="${Math.max(REACH, s.trip)}" aria-valuenow="${s.trip}" aria-valuetext="${s.trip} days, lands ${show(add(s.invoice, s.trip))}">${shop(P, c, D)}`;
   const grip = wide ? P(D + 0.58 * c.size, -2.35, 1.3) : P(D + 1.0 * c.size, -1.45, 1.42);
@@ -123,12 +128,37 @@ export function drawRoad(svg, s, wide) {
   g += truck(P, c, Math.min(now, D) + (wide ? 0.45 : 0.3) * c.size);
   if (now >= D && wide) g += box(P, [D + 1.3 * c.size, D + 1.66 * c.size, -1.0, -0.7, 0, 0.27], ['#dcb27c', '#c79658', '#a87840']);
 
-  const ends = [terms >= 6 && [6, 1.2, 'Terms', 5, '#064a4c'], now >= D + 5 && [D + 5, 2.05, 'Guide', D + 4, '#a63a10']].filter(Boolean).sort((p, q) => p[0] - q[0]);
-  let floor = -99;
-  for (const [x, y, name, last, col] of ends) {
-    const p = wide ? P(x, y) : [20, P(x - 0.6, 2.2)[1]], when = show(add(s.invoice, Math.round(last))).slice(4);
-    if (!wide) { p[1] = Math.max(p[1], floor); floor = p[1] + 40; }
-    g += `<text class="tag" x="${p[0] + (wide ? 22 : 0)}" y="${p[1]}" fill="${col}">${name}${wide ? ` ${when}` : `<tspan x="${p[0]}" dy="1.2em">${when}</tspan>`}</text>`;
+  // What the days between the two deadlines are worth, written on the road clear of the truck.
+  if (gap) {
+    const half = s.money.length * (wide ? 6 : 4.4), front = D + (wide ? 1.55 : 1.5) * c.size;
+    const x = Math.max((from + to) / 2, front + (wide ? half + 6 : 24) / cell), p = P(x, 0);
+    g += `<text class="stake" x="${p[0]}" y="${p[1] - 4}">${s.money}<tspan x="${p[0]}" dy="1.1em">at stake</tspan></text>`;
+  }
+
+  const home = show(s.invoice).split(' ')[1], when = (n) => show(add(s.invoice, Math.round(n))).slice(4).replace(`${home} `, '');
+  const ends = [terms >= 6 && [6, 1.2, `Terms ${when(5)}`, '#064a4c'], now >= D + 5 && [D + 5, 2.05, `Guide ${when(D + 4)}`, '#a63a10']].filter(Boolean);
+  if (wide) {
+    for (const [x, y, name, col] of ends) { const p = P(x, y); g += `<text class="tag" x="${p[0] + 22}" y="${p[1]}" fill="${col}">${name}</text>`; }
+    // Names sit under their dates, dropping a line when two would touch.
+    const rows = [];
+    for (const [i, name] of named) {
+      const p = P(i + 0.5, 2.72), half = name.length * 4.7 + 3;
+      let row = 0;
+      while (rows.some((r) => r.row === row && Math.abs(r.x - p[0]) < r.half + half)) row++;
+      rows.push({ row, x: p[0], half });
+      g += `<text class="name" x="${p[0]}" y="${p[1] + 28 + row * 25}">${name}</text>`;
+    }
+  } else {
+    // Names and deadlines share the left margin, except the email when the right side is clear of the shop.
+    const right = s.report > D + 1.9 * c.size;
+    if (right) g += `<text class="name end" x="326" y="${P(s.report + 0.5, -2.75)[1] + 5}">Email</text>`;
+    const left = [...named.slice(0, right ? 2 : 3).map(([i, name]) => [i + 0.5, name, '']), ...ends.map(([x, , name, col]) => [x - 0.5, name, col])];
+    let floor = -99;
+    for (const [x, name, col] of left.sort((p, q) => p[0] - q[0])) {
+      const y = Math.max(P(x, 2.2)[1] + 5, floor);
+      floor = y + 19;
+      g += `<text class="${col ? 'tag' : 'name left'}" x="12" y="${y}" ${col ? `fill="${col}"` : ''}>${name}</text>`;
+    }
   }
   svg.innerHTML = g;
   return c;

@@ -73,7 +73,11 @@ test('quotes on the opening screen are word for word from the recorded runs', ()
   for (const part of /class="me">(.*?)<\/p>/.exec(page)[1].split(' … ')) assert.ok(by('c1').body.includes(part), part);
   const { opening } = JSON.parse(file('../src/recorded.json'));
   assert.deepEqual(opening, { of: 9, one: 9, two: 9 });
-  assert.equal([...page.matchAll(/data-total="\w+">9 of 9</g)].length, 4);
+  assert.equal([...page.matchAll(/data-total="\w+">All 9</g)].length, 2);
+});
+test('plain search missed the terms for the opening email and all 3 runs said yes', () => {
+  const { emails: page } = JSON.parse(readFileSync(new URL('../src/recorded.json', import.meta.url), 'utf8')), { plain } = page.find((e) => e.id === 'c1').runs;
+  assert.deepEqual([plain.guide, plain.terms, plain.a.map((r) => r.said)], [true, false, ['yes', 'yes', 'yes']]);
 });
 test('reads fenced JSON and checks quotes word for word', () => {
   assert.equal(read('```json\n{"decision":"answer"}\n```').decision, 'answer');

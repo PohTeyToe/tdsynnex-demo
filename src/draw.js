@@ -21,7 +21,7 @@ export function hull(points) {
 export function camera(wide, cells) {
   const k = 14 / Math.max(14, cells);
   return wide
-    ? { wide, w: 960, h: 470, o: [140, 225], ex: [46 * k, 5.5 * k], ey: [-32, 42], unit: 80, size: 1.5 / k }
+    ? { wide, w: 960, h: 556, o: [150, 250], ex: [50 * k, 6 * k], ey: [-36, 48], unit: 92, size: 1.55 / k }
     : { wide, w: 390, h: 602, o: [212, 112], ex: [2 * k, 33 * k], ey: [-50, 4], unit: 40, size: 1 / k };
 }
 export const project = (c) => (x, y, z = 0) => [
