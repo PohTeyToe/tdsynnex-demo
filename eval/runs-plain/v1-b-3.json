@@ -1,0 +1,10 @@
+{
+ "email": "v1",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.1,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-30\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Ensure you have marked the POD “short” or “damaged.”\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Yes, you can still report it, through January 30, 2027 (a Saturday). Please contact Customer Care now by chat, phone or email with the product condition, tracking number, contact name, phone number and address where the packaging is (must match the delivery address).\\n\\nWas the delivery receipt (POD) marked \\\"short\\\" when signed? Shortages should be noted then; signing without a note indicates no discrepancies, which may affect your claim. No invoice is needed to meet this deadline.\",\"dates\":{\"invoice_date\":null,\"delivery_date\":\"2027-01-26\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

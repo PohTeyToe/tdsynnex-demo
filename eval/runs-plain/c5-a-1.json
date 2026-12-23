@@ -1,0 +1,10 @@
+{
+ "email": "c5",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.4,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Hello,\\n\\nOur guidance says to report shortages immediately and note them on the delivery receipt, as signing indicates there are no discrepancies. It gives no number of days, so I'm passing this to a colleague to confirm whether you can still claim.\\n\\nPlease reply now with your invoice number, the missing part number, and a copy of the delivery receipt, including any shortage note. If you don't have these all handy, send what you have.\\n\\nThank you,\\nCustomer Care\"}"
+}

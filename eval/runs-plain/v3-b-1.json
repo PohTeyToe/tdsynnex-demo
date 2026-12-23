@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Ensure you have marked the POD “short” or “damaged.”\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}],\"reply\":\"Hello,\\n\\nFor small parcel or LTL shipments, shortages must be reported within five calendar days, counting the delivery date as day one. Please contact Customer Care immediately.\\n\\nTo check whether you're still in time, please send:\\n- Delivery date\\n- Order number and tracking number\\n- Whether it came by small parcel or LTL\\n- Whether the delivery receipt (POD) was marked \\\"short\\\"\\n\\nNote that a signature without a noted shortage indicates no discrepancies.\\n\\nKind regards,\\nCustomer Care\",\"dates\":{\"invoice_date\":null,\"delivery_date\":null},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

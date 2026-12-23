@@ -1,0 +1,10 @@
+{
+ "email": "o3",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.3,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-13\",\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-2\",\"quote\":\"Address must be the same as the address where the product was delivered\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}],\"reply\":\"Yes, you can still report it. Please email Customer Care today with the missing item, product condition, tracking number, contact name, and phone number where the package is (at the delivery address).\\n\\nOur terms require written notice by February 13, five days from the invoice date. Our freight guide indicates February 15, but please meet the earlier date.\\n\\nDid you mark the delivery receipt \\\"short\\\"? Signing without noting it indicates there were no discrepancies, which may affect your claim.\"}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c9",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.7,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"}],\"reply\":\"Hello,\\n\\nOur freight guide allows five days including delivery (through February 5), but our Terms of Sale count from the invoice date (January 30). I can't confirm which applies, so I'm referring this to a colleague.\\n\\nPlease reply today with the order number, tracking number, shortage details (6 of 50 keyboards), contact name, phone number, package address, and signed delivery receipt. Was it marked \\\"short\\\"?\\n\\nKind regards,\\nCustomer Care\"}"
+}

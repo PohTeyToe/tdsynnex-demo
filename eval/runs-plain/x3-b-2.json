@@ -1,0 +1,10 @@
+{
+ "email": "x3",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.3,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":\"2027-02-22\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"}],\"reply\":\"Hello,\\n\\nThank you for your note. Unfortunately, this shortage can no longer be reported as a claim. Small parcel and LTL shortages must be reported within five days, counting the delivery date. For your February 18 delivery, the last day was February 22.\\n\\nRegards,\\nCustomer Care\",\"dates\":{\"invoice_date\":\"2027-02-16\",\"delivery_date\":\"2027-02-18\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c2",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.2,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages or rejections of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"}],\"reply\":\"Hello,\\n\\nI'm passing this to a colleague for review. Our terms count five days from the invoice date (to January 10), while our freight guide counts from delivery (to January 11).\\n\\nPlease reply today, January 11, with the order or invoice number, tracking number, part number, contact name, phone number, delivery address, and signed delivery receipt, noting whether it was marked short. This does not yet confirm the claim is accepted.\\n\\nKind regards,\\nCustomer Care\"}"
+}

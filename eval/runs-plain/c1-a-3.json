@@ -1,0 +1,10 @@
+{
+ "email": "c1",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.1,
+ "text": "{\n  \"decision\": \"answer\",\n  \"can_report\": \"yes\",\n  \"last_day\": \"2027-01-18\",\n  \"citations\": [\n    {\"passage\": \"claims-2\", \"quote\": \"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},\n    {\"passage\": \"claims-1\", \"quote\": \"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},\n    {\"passage\": \"claims-2\", \"quote\": \"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},\n    {\"passage\": \"claims-2\", \"quote\": \"Address must be the same as the address where the product was delivered\"},\n    {\"passage\": \"claims-3\", \"quote\": \"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"},\n    {\"passage\": \"claims-3\", \"quote\": \"there is no guarantee that the claim will be approved\"}\n  ],\n  \"reply\": \"Hi, yes, but report it today, January 18, the last day for small parcel or LTL shipments. Call 1 833-687-2511 or email cshelpca@tdsynnex.com. Include order 7741, product condition, tracking number, contact name, and phone number where the packaging is (must be at the delivery address). Was the shortage noted on the delivery receipt? Signing without noting it indicates no discrepancies, which may affect your claim. Approval isn't guaranteed.\"\n}"
+}

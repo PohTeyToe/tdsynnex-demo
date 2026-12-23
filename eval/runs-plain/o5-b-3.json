@@ -1,0 +1,10 @@
+{
+ "email": "o5",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 10,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-03-07\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located. (Address must be the same as the address where the product was delivered\"}],\"reply\":\"Hello,\\n\\nYes, there's still time. For small parcel or LTL shipments, your last day to report is Sunday, March 7, but please don't wait.\\n\\nWas the shortage noted on the delivery receipt (POD) when signing? Signing without noting it indicates nothing was missing, which may affect your claim.\\n\\nPlease send the tracking number, product condition, contact name, phone number and address where the packaging is (it must be the delivery address).\",\"dates\":{\"invoice_date\":\"2027-03-02\",\"delivery_date\":\"2027-03-03\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

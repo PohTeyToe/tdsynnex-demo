@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7,
+ "text": "{\"decision\": \"ask_customer\", \"can_report\": null, \"last_day\": null, \"citations\": [{\"passage\": \"claims-2\", \"quote\": \"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"}, {\"passage\": \"claims-1\", \"quote\": \"Damages and quantity discrepancies must be notated on the delivery receipt.\"}, {\"passage\": \"claims-1\", \"quote\": \"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}, {\"passage\": \"claims-2\", \"quote\": \"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}], \"reply\": \"Hi,\\n\\nSmall parcel and LTL shortages must be reported within five calendar days, counting the delivery date. What date did your order arrive? If 6 March or later, you were in time when you emailed on 10 March.\\n\\nWas it small parcel or LTL, and did you mark the delivery receipt \\\"short\\\"? Signing without noting a shortage indicates there was none.\\n\\nPlease reply today with the tracking number, product condition, contact name, and phone number where the packaging is.\\n\\nThanks,\\nCustomer Care\"}"
+}

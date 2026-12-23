@@ -1,0 +1,10 @@
+{
+ "email": "o5",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8.5,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-03-07\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"tracking number, contact name, and phone number where the packaging is located\"}],\"reply\":\"Hello,\\n\\nYes, you're in time. Your last day to report is Sunday, March 7, 2027 (five days, including delivery day).\\n\\nPlease reply with the tracking number, contact name and phone number where the packaging is located.\\n\\nWas the delivery receipt marked \\\"short\\\"? Shortages must be noted there (for LTL, when signing). Signing without a note indicates nothing was missing, which may affect your claim.\\n\\nKind regards,\\nCustomer Care\"}"
+}

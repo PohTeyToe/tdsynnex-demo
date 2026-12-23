@@ -1,0 +1,10 @@
+{
+ "email": "x2",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.4,
+ "text": "{\n  \"decision\": \"answer\",\n  \"can_report\": \"no\",\n  \"last_day\": null,\n  \"citations\": [\n    {\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\"}\n  ],\n  \"reply\": \"Hello,\\n\\nI'm sorry, it's too late to report the missing projector. Shortages must be reported within five days, counting the delivery day as day one. Since you had the box by February 10, the last possible day was February 14, or earlier if it arrived before February 10. The February 3 invoice date doesn't change this, as the period runs from delivery.\\n\\nRegards,\\nCustomer Care\",\n  \"dates\": {\"invoice_date\": \"2027-02-03\", \"delivery_date\": null},\n  \"time_limits\": [\n    {\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\", \"starts_from\": \"delivery_date\", \"days\": 5, \"first_day_counts\": true}\n  ]\n}"
+}

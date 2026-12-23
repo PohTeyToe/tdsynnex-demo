@@ -1,0 +1,10 @@
+{
+ "email": "o1",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.3,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-17\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery, to report the claim by contacting TD SYNNEX Customer Care.\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"care-2\",\"quote\":\"Telephone: 1 833-687-2511\"},{\"passage\":\"care-2\",\"quote\":\"Email: cshelpca@tdsynnex.com\"}],\"reply\":\"Yes. Report the missing access point by January 17, 2027 (a Sunday, so don't wait). Email cshelpca@tdsynnex.com or call 1 833-687-2511 with the product condition, tracking number, contact name and phone number where the packaging is. The packaging address must match the delivery address. If this came by LTL freight, the shortage must have been noted on the proof of delivery at signing. Was it? Please tell us.\"}"
+}

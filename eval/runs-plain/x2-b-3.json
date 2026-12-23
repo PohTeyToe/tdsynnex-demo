@@ -1,0 +1,10 @@
+{
+ "email": "x2",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 8,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"}],\"reply\":\"Hello,\\n\\nI'm sorry, it is too late to report this shortage. For small parcel or LTL shipments, shortages must be reported within five days, counting the delivery day. As you had the box by February 10, the latest that window could have closed was February 14.\\n\\nIf the box didn't reach you by small parcel or LTL, or wasn't delivered until after February 10, please reply with the shipping method and delivery date.\\n\\nKind regards,\\nCustomer Care\",\"dates\":{\"invoice_date\":\"2027-02-03\",\"delivery_date\":null},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

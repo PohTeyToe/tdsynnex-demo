@@ -1,0 +1,10 @@
+{
+ "email": "v2",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 9.6,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"}],\"reply\":\"Hello, I'm passing this to a colleague to review. Our terms allow five days from the invoice date, which ended February 20. Our freight guide counts five days from delivery, including that day, so timing may differ. Please reply today with the delivery date, tracking number, who signed, any shortage note on the delivery receipt, and your contact name, phone number and package address. Please send this as your written shortage notice, naming the missing router.\",\"dates\":{\"invoice_date\":\"2027-02-15\",\"delivery_date\":null},\"time_limits\":[{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date\",\"starts_from\":\"invoice_date\",\"days\":5,\"first_day_counts\":false},{\"passage\":\"claims-2\",\"quote\":\"within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c5",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 10.5,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Hello,\\n\\nI'm passing this to a colleague to confirm whether your shortage claim can be accepted. Our guide says to note shortages on the delivery receipt and contact Customer Care immediately, but gives no number of days.\\n\\nPlease reply now with your order or invoice number, a copy of the delivery receipt, and whether the missing switch was noted on it.\\n\\nThank you,\\nCustomer Care\",\"dates\":{\"invoice_date\":\"2027-02-02\",\"delivery_date\":\"2027-02-14\"},\"time_limits\":[]}"
+}

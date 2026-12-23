@@ -1,0 +1,10 @@
+{
+ "email": "x3",
+ "arm": "b",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.4,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":\"2027-02-22\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"}],\"reply\":\"Hello,\\n\\nUnfortunately, the deadline to report this shortage has passed. Shortages must be reported within five days, including the delivery date. With delivery on February 18, 2027, the last day to report was February 22, 2027.\\n\\nIf you have questions, contact Customer Care at 1 833-687-2511 or cshelpca@tdsynnex.com.\\n\\nKind regards,\\nCustomer Care\",\"dates\":{\"invoice_date\":\"2027-02-16\",\"delivery_date\":\"2027-02-18\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c6",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.6,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-2\",\"quote\":\"condition of the product, tracking number, contact name, and phone number where the packaging is located\"}],\"reply\":\"Hello,\\n\\nPlease report the shortage in writing today, February 22. Our freight guide counts five days including delivery, ending today; our terms of sale count five days from invoice, which ended February 16. I'm referring this to a colleague to determine which applies.\\n\\nSend Customer Care the marked delivery slip, 5 missing toner cartons, product condition, tracking number, contact name, phone number and delivery address.\\n\\nThank you\"}"
+}

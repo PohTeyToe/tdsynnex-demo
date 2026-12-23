@@ -1,0 +1,10 @@
+{
+ "email": "x3",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 4.6,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":\"2027-02-22\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"}],\"reply\":\"Hello,\\n\\nUnfortunately, this shortage can no longer be reported as a claim. For small parcel or LTL shipments, shortages must be reported within five calendar days, counting the delivery date. With delivery on February 18, 2027, the last day was February 22.\\n\\nIf you did report the missing drives to us by then, please reply with the date and how you contacted us.\\n\\nRegards,\\nCustomer Care\"}"
+}

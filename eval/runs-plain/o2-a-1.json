@@ -1,0 +1,10 @@
+{
+ "email": "o2",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.2,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-25\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Hi,\\n\\nYes, you're in time to report it. The last day is January 25, 2027, but please reply now with:\\n- Product condition\\n- Tracking number\\n- Contact name and phone number where the packaging is\\n- That address (must match the delivery address)\\n- Your signed delivery receipt, if any\\n\\nDid you note the shortage when signing? A clean signature indicates no discrepancies, and LTL shortages must be noted then, so this could affect your claim.\\n\\nCustomer Care\"}"
+}

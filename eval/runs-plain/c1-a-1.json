@@ -1,0 +1,10 @@
+{
+ "email": "c1",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.6,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-18\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-2\",\"quote\":\"Address must be the same as the address where the product was delivered\"},{\"passage\":\"claims-3\",\"quote\":\"there is no guarantee that the claim will be approved\"}],\"reply\":\"Hi,\\n\\nYes, you can still report it, but today, January 18, is the last day. Please reply today with:\\n- Tracking number\\n- Product and box condition\\n- Contact name and phone number where the packaging is (must be the delivery address)\\n- A copy of the delivery receipt, if you signed one\\n\\nA signature without a shortage note indicates there were no discrepancies, which may hurt your claim. Approval isn't guaranteed.\\n\\nCustomer Care\"}"
+}

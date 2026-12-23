@@ -1,0 +1,10 @@
+{
+ "email": "x2",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.2,
+ "text": "{\"decision\": \"answer\", \"can_report\": \"no\", \"last_day\": \"2027-02-14\", \"citations\": [{\"passage\": \"claims-2\", \"quote\": \"all damages and shortages must be reported within five days, including the date of delivery\"}], \"reply\": \"Hello,\\n\\nI'm sorry, it is too late to report the missing projector. Shortages must be reported within five days, counting the delivery day. As you had the box by February 10, the latest your deadline could have been is February 14, even if it arrived that day. Opening the box later doesn't extend this, and the period runs from delivery, not the invoice date.\\n\\nRegards,\\nCustomer Care\"}"
+}

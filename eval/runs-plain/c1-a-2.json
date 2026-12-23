@@ -1,0 +1,10 @@
+{
+ "email": "c1",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.9,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-18\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-3\",\"quote\":\"there is no guarantee that the claim will be approved\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"}],\"reply\":\"Hi, yes, but report it today, January 18, the last day. Call 1 833-687-2511 or email cshelpca@tdsynnex.com with the tracking number, product condition, contact name, phone and packaging location (must be the delivery address).\\n\\nPlease also say whether you signed for delivery and noted a shortage. A clean signature indicates no discrepancies, and LTL shortages must be noted at signing, so this may affect your claim. Approval isn't guaranteed.\"}"
+}

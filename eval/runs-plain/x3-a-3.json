@@ -1,0 +1,10 @@
+{
+ "email": "x3",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 4.4,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"no\",\"last_day\":\"2027-02-22\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery, to report the claim by contacting TD SYNNEX Customer Care.\"}],\"reply\":\"Hello,\\n\\nThank you for your note. Unfortunately, this shortage can no longer be reported as a claim. Small parcel and LTL shortages must be reported within five days, counting the delivery date. For your February 18 delivery, the last day was February 22, 2027.\\n\\nWe're sorry about the missing drives.\\n\\nRegards,\\nCustomer Care\"}"
+}

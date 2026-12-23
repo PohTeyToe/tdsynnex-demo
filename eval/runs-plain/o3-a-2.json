@@ -1,0 +1,10 @@
+{
+ "email": "o3",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 10.3,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-13\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall notify TD SYNNEX no later than five (5) days from invoice date of any claimed shortages\"},{\"passage\":\"terms-8\",\"quote\":\"Buyer shall provide such notice in writing and with reasonable detail\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Yes, you can still report it. Please do so by February 13: our terms count five days from the invoice date, although our claims guide counts from delivery (February 15).\\n\\nPlease reply today with the missing printer's part number, product condition, tracking number, contact name, phone number and package location (must match the delivery address).\\n\\nDid you mark the delivery receipt “short” when signing? Please send a copy. Signing without noting a shortage indicates none, which could affect your claim.\"}"
+}

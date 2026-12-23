@@ -1,0 +1,10 @@
+{
+ "email": "c1",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 9.8,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-18\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-2\",\"quote\":\"Address must be the same as the address where the product was delivered\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-3\",\"quote\":\"there is no guarantee that the claim will be approved\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\"},{\"passage\":\"claims-3\",\"quote\":\"Email: cshelpca@tdsynnex.com\"}],\"reply\":\"Hi, yes, but report it today, January 18, the last of five days counting your January 14 delivery. Call 1 833-687-2511 or email cshelpca@tdsynnex.com now. Include product condition, tracking number, contact name, phone number and the packaging's address (must match the delivery address). Was the delivery receipt marked \\\"short\\\"? Signing without noting it indicates no discrepancy and may affect your claim. Approval isn't guaranteed.\",\"dates\":{\"invoice_date\":\"2027-01-11\",\"delivery_date\":\"2027-01-14\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

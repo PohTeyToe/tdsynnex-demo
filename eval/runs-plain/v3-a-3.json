@@ -1,0 +1,10 @@
+{
+ "email": "v3",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.1,
+ "text": "{\"decision\":\"ask_customer\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Hello,\\n\\nShortages on small parcel or LTL shipments must be reported within five calendar days, counting the delivery day as day one.\\n\\nTo check whether you're still in time, please reply today with:\\n- Delivery date\\n- Whether the shortage was noted on the delivery receipt (signing without a note indicates no discrepancies)\\n- Order or PO number and tracking number\\n- Contact name and phone number\\n\\nKind regards,\\nCustomer Care\"}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "o2",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.7,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-25\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"}],\"reply\":\"Yes, you're in time. The last day to report is January 25, 2027, but please contact Customer Care immediately by chat, phone or email. Include the tracking number, box condition, contact name, phone and the address where the box is (must match the delivery address). Did you mark the delivery receipt \\\"short\\\"? Signing indicates no discrepancies, and LTL shortages must be noted at signing, so this could affect your claim.\",\"dates\":{\"invoice_date\":\"2027-01-19\",\"delivery_date\":\"2027-01-21\"},\"time_limits\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\",\"starts_from\":\"delivery_date\",\"days\":5,\"first_day_counts\":true}]}"
+}

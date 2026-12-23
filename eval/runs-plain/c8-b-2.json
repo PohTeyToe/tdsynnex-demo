@@ -1,0 +1,10 @@
+{
+ "email": "c8",
+ "arm": "b",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.8,
+ "text": "{\"decision\":\"send_to_person\",\"can_report\":null,\"last_day\":null,\"citations\":[{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Hi, I can't yet confirm whether you're within the window, so I'm passing this to a colleague. Our guide says to report shortages immediately and note them on the delivery receipt; signing indicates there are no discrepancies. Please reply today with a copy of the signed receipt, the order or invoice number, and the missing SSD's part number.\",\"dates\":{\"invoice_date\":\"2027-03-08\",\"delivery_date\":\"2027-03-17\"},\"time_limits\":[]}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "n3",
+ "arm": "b",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 4.6,
+ "text": "{\n  \"decision\": \"answer\",\n  \"can_report\": null,\n  \"last_day\": null,\n  \"citations\": [\n    {\"passage\": \"returns-2\", \"quote\": \"All eligible returns will receive a credit that will be issued at current pricing or original purchase price, whichever is lower at the time of the RMA is received in.\"},\n    {\"passage\": \"returns-2\", \"quote\": \"TD SYNNEX will also add any fees assessed by the manufacturer.\"},\n    {\"passage\": \"returns-2\", \"quote\": \"Products not authorized for return shall be defined as an “unauthorized return.”\"},\n    {\"passage\": \"returns-5\", \"quote\": \"products must be in resalable condition in new, clean (without stickers, markings or other attachments), unopened, undamaged, original manufacturer packaging.\"}\n  ],\n  \"reply\": \"Hello,\\n\\nFor an eligible return, you're credited the lower of current pricing or your original purchase price, judged when the RMA is received. If the price has dropped, expect the lower current price. Any manufacturer fees will also be applied.\\n\\nPlease get a valid RMA before sending it. The monitor must be unopened, undamaged and clean, with no stickers or markings, in its original manufacturer packaging.\\n\\nKind regards,\\nCustomer Care\",\n  \"dates\": {\"invoice_date\": null, \"delivery_date\": null},\n  \"time_limits\": []\n}"
+}
