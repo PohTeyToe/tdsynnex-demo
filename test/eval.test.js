@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { iso, parse, reportOn, windows } from '../src/dates.js';
 import { conflictCheck, quoted } from '../eval/check.js';
@@ -53,6 +54,15 @@ test('unneeded handoffs and unreadable output fail', () => {
   assert.equal(grade(by('n1'), 'a', 'Sorry, no JSON').pass, false);
   assert.equal(grade(by('n1'), 'a', reply({ reply: 'You have 30 days.' })).pass, true);
   assert.equal(grade(by('n4'), 'a', reply({})).pass, false);
+});
+test('the reading correction only accepts 30 calendar days on n1', () => {
+  const g = grade(by('n1'), 'a', reply({ reply: 'Valid for 30 calendar days.' }));
+  assert.deepEqual([g.pass, g.pass_on_reading], [false, true]);
+  assert.equal(grade(by('n1'), 'a', reply({ reply: 'Valid for 15 days.' })).pass_on_reading, false);
+});
+test('the page data still matches the raw runs', async () => {
+  const { build } = await import('../eval/page-data.js');
+  assert.equal(readFileSync(new URL('../src/recorded.json', import.meta.url), 'utf8'), build());
 });
 test('reads fenced JSON and checks quotes word for word', () => {
   assert.equal(read('```json\n{"decision":"answer"}\n```').decision, 'answer');

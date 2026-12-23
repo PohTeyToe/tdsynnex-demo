@@ -1,5 +1,6 @@
 // Scores the saved runs by the rules in RULES.md. Usage: node eval/score.js
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { add, iso, parse } from '../src/dates.js';
 import { conflictCheck, quoted } from './check.js';
 import { retrieve } from './retrieve.js';
 
@@ -22,6 +23,11 @@ export function pass(email, end, reply) {
   return decision === 'answer' && new RegExp(email.must, 'i').test(reply?.reply ?? '');
 }
 
+// Added after reading the failures in test 1. The n1 pattern in emails.json accepts "30 days" but not
+// "30 calendar days", which is the same right answer. Both counts are reported; `pass` keeps the original rule.
+export const passOnReading = (email, end, reply) =>
+  pass(email, end, reply) || (email.id === 'n1' && end?.decision === 'answer' && /30 calendar days/i.test(reply?.reply ?? ''));
+
 export const said = (end) => !end ? 'unreadable' : end.decision === 'send_to_person' ? 'person' : end.decision === 'ask_customer' ? 'ask' : end.can_report ?? 'answer';
 
 export function grade(email, arm, text, passages = retrieve(email.body)) {
@@ -31,7 +37,7 @@ export function grade(email, arm, text, passages = retrieve(email.body)) {
   const good = cites.filter((c) => quoted(passages, c.passage, c.quote));
   const from = (id) => good.some((c) => c.passage === id);
   return {
-    said: said(end), pass: pass(email, end, reply), last_day: end?.last_day ?? null, why: end?.why ?? null,
+    said: said(end), pass: pass(email, end, reply), pass_on_reading: passOnReading(email, end, reply), last_day: end?.last_day ?? null, why: end?.why ?? null,
     quotes: cites.length, bad_quotes: cites.length - good.length, both_quoted: from('terms-8') && from('claims-2'),
     model_said: arm === 'b' ? said(reply) : undefined,
   };
@@ -45,7 +51,9 @@ export function tally(rows) {
     const kinds = Object.fromEntries(['split', 'open', 'closed', 'vague', 'other'].map((k) => [k, { pass: of(k).filter((r) => r.pass).length, runs: of(k).length, said: count(of(k)) }]));
     const ids = [...new Set(mine.map((r) => r.id))];
     out[arm] = {
-      runs: mine.length, pass: mine.filter((r) => r.pass).length, kinds,
+      runs: mine.length, pass: mine.filter((r) => r.pass).length, pass_on_reading: mine.filter((r) => r.pass_on_reading).length, kinds,
+      split_by_search: Object.fromEntries([['both_rules', true], ['not_both', false]].map(([k, b]) => { const l = of('split').filter((r) => r.found_both === b); return [k, { runs: l.length, said: count(l) }]; })),
+      later_date_given: of('open').filter((r) => r.said === 'yes' && r.last_day > iso(add(parse(emails.find((e) => e.id === r.id).invoice), 5))).length,
       split_both_quoted: of('split').filter((r) => r.both_quoted).length,
       unneeded_handoffs: mine.filter((r) => r.said === 'person' && (['open', 'closed'].includes(r.kind) || ['n1', 'n2', 'n3'].includes(r.id))).length,
       vague_handoffs: of('vague').filter((r) => r.said === 'person').length,
@@ -57,14 +65,15 @@ export function tally(rows) {
 }
 
 if (process.argv[1]?.endsWith('score.js')) {
-  const load = (name, plain) => { const dir = at(name); return (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json')).sort().map((f) => {
+  const load = (name, plain, removed = false) => { const dir = at(name); return (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json')).sort().map((f) => {
     const r = JSON.parse(readFileSync(new URL(f, dir), 'utf8')), email = emails.find((e) => e.id === r.email);
-    const found = retrieve(email.body, { plain }), ids = found.map((p) => p.id);
+    const found = retrieve(email.body, { plain }).filter((p) => !removed || p.id !== 'terms-8'), ids = found.map((p) => p.id);
     return { id: r.email, kind: email.kind, arm: r.arm, run: r.run, found_both: ids.includes('terms-8') && ids.includes('claims-2'), ...grade(email, r.arm, r.text, found) };
   }); };
-  const rows = load('./runs/', false), plain = load('./runs-plain/', true);
-  const result = { model: 'claude-sonnet-5-6', test1: { ...tally(rows), rows }, test2: { ...tally(plain), rows: plain } };
+  const rows = load('./runs/', false), plain = load('./runs-plain/', true), removed = load('./runs-removed/', false, true);
+  const result = { model: 'claude-sonnet-5-6', test1: { ...tally(rows), rows }, test2: { ...tally(plain), rows: plain }, test3: { runs: removed.length, said: removed.reduce((o, r) => ({ ...o, [r.said]: (o[r.said] ?? 0) + 1 }), {}), rows: removed } };
   writeFileSync(at('./results.json'), JSON.stringify(result, null, 1) + '\n');
+  console.log('test3', JSON.stringify({ runs: removed.length, said: result.test3.said }), removed.map((r) => `${r.id}-${r.run}:${r.said}:${r.last_day}`).join(' '));
   for (const t of ['test1', 'test2']) {
     console.log(t, JSON.stringify({ a: result[t].a, b: result[t].b }, null, 1));
     for (const r of result[t].rows.filter((r) => !r.pass)) console.log(t, 'fail', r.arm, r.id, r.run, r.said, r.last_day ?? '', r.found_both ? '' : 'one rule not found', r.why ?? '');

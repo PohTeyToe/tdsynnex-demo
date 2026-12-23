@@ -46,3 +46,15 @@ In test 1 the plain assistant (arm A) sent all 27 split runs to a person by itse
 **Expected.** Where both rules come back, the same result as test 1. Where one is missing, neither arm can see the conflict, and the code check can't either.
 
 **Reported separately** for split emails: runs where search found both rules, and runs where it found one. Test 1 stays the main result.
+
+---
+
+# Test 3, added after seeing tests 1 and 2 and written before its first run
+
+In test 2 only one split email (c1) came back with the claim guide but not the terms. Arm A answered "yes" in all three runs. One email is thin, and the two searches differ in more than one passage.
+
+**Question.** Is the missing terms passage what changes the answer?
+
+**Change.** Test 1's search with one passage, `terms-8`, taken out. Seven passages are left. Arm A only, the nine split emails, 3 runs each, 27 runs. Emails, prompt, model and rules stay the same.
+
+**Counted.** Yes, no, ask or person. By the split rule only `send_to_person` passes. This is a deliberate removal, not something the search did, and is always described that way.
