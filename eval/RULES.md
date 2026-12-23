@@ -32,3 +32,17 @@ Terms of sale: last day is invoice date + 5. Claim guide: last day is delivery d
 - Output that isn't valid JSON is a fail.
 
 No email, prompt, rule or search setting changes after the first run. A run is repeated only if the CLI itself fails, never because of what it answered.
+
+---
+
+# Test 2, added after seeing test 1 and written before its first run
+
+In test 1 the plain assistant (arm A) sent all 27 split runs to a person by itself. Both rules were always among its passages, because the search had been set up that way.
+
+**Question.** What happens on the same emails when search only uses the customer's own words?
+
+**Change.** Search only. This is the first version of the search written for this project: same BM25, no synonyms, top 6 instead of top 8. It brings back both rules for some shortage emails and misses the terms of sale for others. Emails, prompts, model, runs per email and pass rules stay exactly as above.
+
+**Expected.** Where both rules come back, the same result as test 1. Where one is missing, neither arm can see the conflict, and the code check can't either.
+
+**Reported separately** for split emails: runs where search found both rules, and runs where it found one. Test 1 stays the main result.

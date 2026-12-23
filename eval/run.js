@@ -1,5 +1,5 @@
 // Runs every email three times per arm through the Claude Code CLI, four at a time.
-// Usage: node eval/run.js   Finished runs are kept, so it can be stopped and restarted.
+// Usage: node eval/run.js [plain]   "plain" is test 2. Finished runs are kept, so it can be stopped and restarted.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -10,7 +10,8 @@ import { retrieve } from './retrieve.js';
 const MODEL = 'claude-sonnet-5-6', RUNS = 3, AT_ONCE = 4;
 const at = (p) => new URL(p, import.meta.url);
 const emails = JSON.parse(readFileSync(at('./emails.json'), 'utf8'));
-mkdirSync(at('./runs/'), { recursive: true });
+const plain = process.argv[2] === 'plain', dir = plain ? './runs-plain/' : './runs/';
+mkdirSync(at(dir), { recursive: true });
 const cwd = mkdtempSync(join(tmpdir(), 'five-days-')); // empty folder: no project files in reach
 
 function ask(arm, prompt) {
@@ -37,7 +38,7 @@ if (process.argv[2] === 'smoke') {
 } else {
   const jobs = [];
   for (let run = 1; run <= RUNS; run++) for (const e of emails) for (const arm of ['a', 'b']) {
-    const file = at(`./runs/${e.id}-${arm}-${run}.json`);
+    const file = at(`${dir}${e.id}-${arm}-${run}.json`);
     if (!existsSync(file)) jobs.push({ e, arm, run, file });
   }
   let failed = 0;
@@ -45,7 +46,7 @@ if (process.argv[2] === 'smoke') {
   await Promise.all(Array.from({ length: AT_ONCE }, async () => {
     for (let j; (j = jobs.shift()); ) {
       try {
-        const r = await ask(j.arm, message(j.e, retrieve(j.e.body)));
+        const r = await ask(j.arm, message(j.e, retrieve(j.e.body, { plain })));
         writeFileSync(j.file, JSON.stringify({ email: j.e.id, arm: j.arm, run: j.run, ...r }, null, 1) + '\n');
       } catch (err) { failed++; console.log(`${j.e.id}-${j.arm}-${j.run} CLI error: ${err.message}`); }
     }

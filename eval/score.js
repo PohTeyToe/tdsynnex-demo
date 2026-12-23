@@ -57,13 +57,16 @@ export function tally(rows) {
 }
 
 if (process.argv[1]?.endsWith('score.js')) {
-  const dir = at('./runs/');
-  const rows = (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json')).sort().map((f) => {
+  const load = (name, plain) => { const dir = at(name); return (existsSync(dir) ? readdirSync(dir) : []).filter((f) => f.endsWith('.json')).sort().map((f) => {
     const r = JSON.parse(readFileSync(new URL(f, dir), 'utf8')), email = emails.find((e) => e.id === r.email);
-    return { id: r.email, kind: email.kind, arm: r.arm, run: r.run, ...grade(email, r.arm, r.text) };
-  });
-  const result = { model: 'claude-sonnet-5-6', ...tally(rows), rows };
+    const found = retrieve(email.body, { plain }), ids = found.map((p) => p.id);
+    return { id: r.email, kind: email.kind, arm: r.arm, run: r.run, found_both: ids.includes('terms-8') && ids.includes('claims-2'), ...grade(email, r.arm, r.text, found) };
+  }); };
+  const rows = load('./runs/', false), plain = load('./runs-plain/', true);
+  const result = { model: 'claude-sonnet-5-6', test1: { ...tally(rows), rows }, test2: { ...tally(plain), rows: plain } };
   writeFileSync(at('./results.json'), JSON.stringify(result, null, 1) + '\n');
-  console.log(JSON.stringify({ a: result.a, b: result.b }, null, 1));
-  for (const r of rows.filter((r) => !r.pass)) console.log('fail', r.arm, r.id, r.run, r.said, r.why ?? '');
+  for (const t of ['test1', 'test2']) {
+    console.log(t, JSON.stringify({ a: result[t].a, b: result[t].b }, null, 1));
+    for (const r of result[t].rows.filter((r) => !r.pass)) console.log(t, 'fail', r.arm, r.id, r.run, r.said, r.last_day ?? '', r.found_both ? '' : 'one rule not found', r.why ?? '');
+  }
 }
