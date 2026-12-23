@@ -1,0 +1,10 @@
+{
+ "email": "c3",
+ "arm": "a",
+ "run": 3,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 6.4,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-01-24\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Yes, you're in time. For small parcel or LTL, the last day is January 24 (a Sunday), but please report now.\\n\\nSend us the tracking number, product condition (3 of 12 monitors short), and contact name and phone number where the packaging is.\\n\\nDid you mark the delivery receipt (POD) \\\"short\\\"? LTL shortages must be noted when signing, and a clean signature indicates no discrepancies, which could affect your claim. Please include a copy of the POD.\"}"
+}

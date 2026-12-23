@@ -1,0 +1,10 @@
+{
+ "email": "c4",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.3,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-13\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"tracking number, contact name, and phone number where the packaging is located\"}],\"reply\":\"Good morning. Yes, you can still report it. For small parcel or LTL shipments, the last day is February 13, counting February 9 delivery. The invoice date doesn't change this.\\n\\nPlease reply today with the tracking number, product condition, contact name, phone number and address where the packaging is, and the signed delivery receipt if available. Was the shortage noted when signing? LTL shortages must be noted then, and a clean signature indicates no discrepancies, which may affect your claim.\"}"
+}

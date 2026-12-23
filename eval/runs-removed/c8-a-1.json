@@ -1,0 +1,10 @@
+{
+ "email": "c8",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.5,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-03-21\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"}],\"reply\":\"Hi, you haven't missed the window. With delivery on March 17, report by March 21; the invoice date doesn't set this deadline. Contact Customer Care now at cshelpca@tdsynnex.com or 1 833-687-2511 with the tracking number, product condition, and a contact name and phone number at the delivery address. Was the delivery receipt marked \\\"short\\\"? Signing without a notation indicates no discrepancy, and LTL shortages must be noted at signing, so this could affect your claim. Approval isn't guaranteed.\"}"
+}

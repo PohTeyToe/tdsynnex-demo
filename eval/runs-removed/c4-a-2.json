@@ -1,0 +1,10 @@
+{
+ "email": "c4",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.8,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-13\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-1\",\"quote\":\"Damages and quantity discrepancies must be notated on the delivery receipt.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"}],\"reply\":\"Good morning,\\n\\nYes. For small parcel or LTL shipments, report by Saturday, February 13; the count starts at delivery, not the invoice date. Please reply today with the tracking number, product condition, and contact name and phone number at the delivery location.\\n\\nWas the delivery receipt marked \\\"short\\\"? Shortages must be noted there, and signing indicates no discrepancies, so an unmarked receipt may affect your claim. Please attach a copy.\\n\\nCustomer Care\"}"
+}

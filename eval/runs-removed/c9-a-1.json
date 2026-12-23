@@ -1,0 +1,10 @@
+{
+ "email": "c9",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 10.8,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-05\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-2\",\"quote\":\"Address must be the same as the address where the product was delivered, or the claim is no longer valid and will be denied.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Hello,\\n\\nYes. For small parcel or LTL shipments, you can report it through Friday, February 5. Please reply now with the tracking number, product condition, contact name, and phone number where the packaging is (this must be the delivery address).\\n\\nWas the delivery receipt marked \\\"short\\\"? Signing without noting it indicates no discrepancies, and LTL shortages must be noted at signing, so claim approval isn't guaranteed.\\n\\nCustomer Care\"}"
+}

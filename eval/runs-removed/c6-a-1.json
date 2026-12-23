@@ -1,0 +1,10 @@
+{
+ "email": "c6",
+ "arm": "a",
+ "run": 1,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 5.5,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-02-22\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"}],\"reply\":\"Yes, but today, Monday, February 22, is the last day. For LTL or small parcel shipments, the five days include delivery day. Please reply immediately with the tracking number, product condition, contact name, phone number and address where the packaging is (it must match the delivery address). Please also attach the slip marked short and note that 5 toner cartons are missing.\"}"
+}

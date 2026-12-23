@@ -1,0 +1,10 @@
+{
+ "email": "c7",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-03-09\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"LTL shipments received short or damaged must be notated on the POD at the time of signing.\"},{\"passage\":\"claims-2\",\"quote\":\"Provide TD SYNNEX Customer Care with the condition of the product, tracking number, contact name, and phone number where the packaging is located.\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"}],\"reply\":\"Hello,\\n\\nYes, but today, March 9, is the last day for small parcel or LTL shipments. Please report now: 1 833-687-2511 or cshelpca@tdsynnex.com.\\n\\nInclude the tracking number, product condition, contact name, and phone number and address where the packaging is (must match the delivery address).\\n\\nWas the delivery receipt marked \\\"short\\\"? LTL shortages must be noted at signing, and signing without a note indicates no discrepancies. Please send us a copy. Approval isn't guaranteed.\\n\\nKind regards,\\nCustomer Care\"}"
+}

@@ -1,0 +1,10 @@
+{
+ "email": "c8",
+ "arm": "a",
+ "run": 2,
+ "models": [
+  "claude-sonnet-5-6"
+ ],
+ "seconds": 7.7,
+ "text": "{\"decision\":\"answer\",\"can_report\":\"yes\",\"last_day\":\"2027-03-21\",\"citations\":[{\"passage\":\"claims-2\",\"quote\":\"For small parcel or LTL shipments, all damages and shortages must be reported within five days, including the date of delivery\"},{\"passage\":\"claims-2\",\"quote\":\"tracking number, contact name, and phone number where the packaging is located. (Address must be the same as the address where the product was delivered\"},{\"passage\":\"claims-1\",\"quote\":\"Signing for delivery clearly indicates that there are no discrepancies with your shipment.\"},{\"passage\":\"claims-1\",\"quote\":\"Contact our Customer Care team immediately via chat, phone, or email.\"},{\"passage\":\"claims-3\",\"quote\":\"Telephone: 1 833-687-2511\\nEmail: cshelpca@tdsynnex.com\"},{\"passage\":\"claims-3\",\"quote\":\"there is no guarantee that the claim will be approved\"}],\"reply\":\"Hi,\\n\\nYes, you can still report it. The five days start on delivery day (March 17), so your last day is Sunday, March 21.\\n\\nPlease contact Customer Care now (cshelpca@tdsynnex.com, 1 833-687-2511, or chat) with the tracking number, product condition, contact name and phone number where the packaging is. The address must match the delivery address.\\n\\nDid you mark the delivery receipt \\\"short\\\"? Signing without noting it indicates no discrepancies, and claim approval isn't guaranteed.\"}"
+}
